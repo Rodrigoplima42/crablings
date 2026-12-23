@@ -1,0 +1,5 @@
+As duas respostas estão sem embrulho.
+~
+Uma delas é o caso que deu certo e a outra é o erro.
+~
+return Err("divisão por zero".to_string()); e, no fim, Ok(a / b)

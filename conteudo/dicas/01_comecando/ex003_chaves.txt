@@ -1,0 +1,5 @@
+A função main abre uma chave. Onde ela fecha?
+~
+Falta uma chave no fim do arquivo.
+~
+Escreva } sozinho em uma linha nova, depois do println!.

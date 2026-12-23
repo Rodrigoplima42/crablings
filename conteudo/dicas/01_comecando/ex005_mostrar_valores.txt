@@ -1,0 +1,5 @@
+Conte as lacunas {} e conte os valores depois do texto.
+~
+Falta o valor da terceira lacuna, que é o resultado da soma. Pode ser uma conta.
+~
+A linha certa é: println!("{} + {} = {}", 2, 3, 2 + 3);

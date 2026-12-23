@@ -1,0 +1,5 @@
+O programa roda, mas a metade do 7 sumiu. De que tipo são o 7 e o 2?
+~
+Escreva os dois números com casa decimal.
+~
+A linha certa é: let media = 7.0 / 2.0;

@@ -1,0 +1,5 @@
+Cada let passa a posse adiante em vez de criar mais um dono.
+~
+Use Rc::clone, que recebe uma referência, para a Ana e para a Bia.
+~
+let ana = Rc::clone(&casa); e let bia = Rc::clone(&casa);

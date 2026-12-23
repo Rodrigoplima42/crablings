@@ -1,0 +1,5 @@
+A nota 9 também é maior que 5. Qual das condições é testada primeiro?
+~
+A condição mais exigente precisa vir antes.
+~
+Teste nota >= 9 no if e nota >= 5 no else if, cada um com sua mensagem.

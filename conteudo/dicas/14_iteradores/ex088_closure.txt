@@ -1,0 +1,5 @@
+Uma fn não enxerga a variável desconto, mesmo estando dentro da main.
+~
+Guarde uma closure em uma variável chamada aplicar.
+~
+A linha certa é: let aplicar = |preco: i32| preco - desconto;

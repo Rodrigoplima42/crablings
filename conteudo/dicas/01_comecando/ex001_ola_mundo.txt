@@ -1,0 +1,5 @@
+Compare o nome usado no código com o nome que aparece no texto lá em cima.
+~
+Falta uma exclamação entre println e o parêntese.
+~
+A linha certa é: println!("Olá, mundo!");

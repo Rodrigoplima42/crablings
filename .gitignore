@@ -1,0 +1,5 @@
+.cache/
+.progresso
+exercicios/
+target/
+Cargo.lock

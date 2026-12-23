@@ -1,0 +1,5 @@
+A variável é do tipo char. Que aspas um char usa?
+~
+Troque as aspas duplas por aspas simples.
+~
+A linha certa é: let inicial: char = 'R';

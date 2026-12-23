@@ -1,0 +1,5 @@
+O código de dentro está certo. Só a primeira linha precisa mudar.
+~
+Siga o exemplo: declare 'a depois do nome e use-o nas três referências.
+~
+A linha certa é: fn mais_longo<'a>(a: &'a str, b: &'a str) -> &'a str {

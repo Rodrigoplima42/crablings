@@ -1,0 +1,5 @@
+As duas contas são iguais, mas deveriam dar resultados diferentes.
+~
+O resto de uma divisão é calculado com outro símbolo.
+~
+A linha certa é: let sobram = 17 % 5;

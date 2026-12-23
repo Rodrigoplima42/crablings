@@ -1,0 +1,5 @@
+O valor 1.75 combina com o tipo que foi escrito?
+~
+i32 é só para inteiros. Procure na lista o tipo que aceita casas decimais.
+~
+A linha certa é: let altura: f64 = 1.75;

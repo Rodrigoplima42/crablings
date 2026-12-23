@@ -1,0 +1,5 @@
+O programa roda, mas mostra a palavra "nome". Como avisar que é a variável?
+~
+Coloque chaves em volta de nome, dentro do texto.
+~
+A linha certa é: println!("Olá, {nome}!");

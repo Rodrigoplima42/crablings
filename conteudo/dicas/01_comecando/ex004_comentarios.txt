@@ -1,0 +1,5 @@
+Uma das linhas dentro da main é português, e não Rust.
+~
+Um comentário começa com duas barras.
+~
+Escreva // antes de "Esta linha".

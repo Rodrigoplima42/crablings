@@ -1,0 +1,5 @@
+A soma de fora continua em zero. Quem está recebendo os valores?
+~
+Mude a variável que já existe, em vez de criar outra a cada volta.
+~
+Apague o let: soma = soma + numero; ou, mais curto, soma += numero;

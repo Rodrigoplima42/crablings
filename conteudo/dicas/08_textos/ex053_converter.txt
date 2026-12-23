@@ -1,0 +1,5 @@
+Olhe bem o que está entre as aspas.
+~
+Tire os espaços antes de converter.
+~
+A linha certa é: let numero: i32 = digitado.trim().parse().unwrap();

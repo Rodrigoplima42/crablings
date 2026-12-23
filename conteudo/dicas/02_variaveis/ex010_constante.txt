@@ -1,0 +1,5 @@
+Em um let, o tipo pode ficar de fora. E em uma const?
+~
+Escreva dois pontos e o tipo depois do nome. O valor é um número inteiro.
+~
+A linha certa é: const LIMITE: i32 = 100;

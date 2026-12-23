@@ -1,0 +1,5 @@
+As duas variáveis são de tipos diferentes. Qual delas precisa ser convertida?
+~
+Converta a quantidade para f64 no meio da própria conta.
+~
+A linha certa é: let total = quantidade as f64 * preco;

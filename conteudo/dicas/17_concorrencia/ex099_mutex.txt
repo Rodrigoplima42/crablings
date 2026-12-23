@@ -1,0 +1,5 @@
+O Rust diz que o Rc não pode ser mandado para outra thread com segurança.
+~
+Troque Rc por Arc em todos os lugares. O use também muda: o Arc fica em std::sync.
+~
+use std::sync::{Arc, Mutex}; depois Arc::new(...) e Arc::clone(&visitas)

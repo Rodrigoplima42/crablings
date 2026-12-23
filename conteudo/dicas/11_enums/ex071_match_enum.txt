@@ -1,0 +1,5 @@
+Compare as opções do enum com as do match.
+~
+Falta o amarelo. O texto esperado está na main.
+~
+Acrescente: Semaforo::Amarelo => "atenção",

@@ -1,0 +1,5 @@
+De um lado da comparação há um número. E do outro?
+~
+Siga as referências até o número antes de comparar.
+~
+Dentro do filter, escreva: |n| **n > 10

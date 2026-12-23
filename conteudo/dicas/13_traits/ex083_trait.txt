@@ -1,0 +1,7 @@
+O Pato prometeu ter o que o trait pede, mas não cumpriu.
+~
+Use o impl do Gato como modelo.
+~
+fn som(&self) -> String {
+    "quá".to_string()
+}

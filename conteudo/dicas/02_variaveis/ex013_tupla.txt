@@ -1,0 +1,5 @@
+Quantos valores a tupla tem? Qual é a posição do primeiro?
+~
+As posições começam em 0, e não em 1.
+~
+Use produto.0 para o nome e produto.1 para o preço.

@@ -1,0 +1,5 @@
+A função calcula um valor, mas não avisa que vai devolvê-lo.
+~
+Acrescente a seta e o tipo do resultado antes da chave.
+~
+A linha certa é: fn dobro(numero: i32) -> i32 {

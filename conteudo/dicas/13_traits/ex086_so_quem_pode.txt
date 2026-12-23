@@ -1,0 +1,9 @@
+O que o Livro tem que a Caneca não tem?
+~
+Escreva um impl do trait Preco para a Caneca.
+~
+impl Preco for Caneca {
+    fn preco(&self) -> u32 {
+        25
+    }
+}

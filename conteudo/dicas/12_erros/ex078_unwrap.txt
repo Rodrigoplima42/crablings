@@ -1,0 +1,5 @@
+O que ler_idade deve devolver quando o texto não é um número?
+~
+Troque o unwrap pela versão que recebe um valor reserva.
+~
+A linha certa é: texto.parse().unwrap_or(0)

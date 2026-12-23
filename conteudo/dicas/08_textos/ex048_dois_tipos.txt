@@ -1,0 +1,5 @@
+De que tipo é um texto entre aspas? E o que a variável pede?
+~
+Converta o texto no fim da linha.
+~
+A linha certa é: let mut nome: String = "Ana".to_string();

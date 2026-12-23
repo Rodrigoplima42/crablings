@@ -1,0 +1,5 @@
+Compare o fim das duas linhas com println!. O que uma tem e a outra não?
+~
+Falta um ; no fim da primeira.
+~
+A linha certa é: println!("um");

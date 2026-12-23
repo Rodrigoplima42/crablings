@@ -1,0 +1,5 @@
+Onde fica a função contar? Escreva o caminho completo até ela.
+~
+O caminho passa pelos dois módulos: loja e, dentro dele, estoque.
+~
+No começo do código, escreva: use loja::estoque::contar;

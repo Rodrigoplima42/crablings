@@ -1,0 +1,5 @@
+Troque a soma por um format!. Lembre que há um espaço entre os nomes.
+~
+Dentro das aspas do format!, cada variável vai entre chaves.
+~
+A linha certa é: let completo = format!("{nome} {sobrenome}");

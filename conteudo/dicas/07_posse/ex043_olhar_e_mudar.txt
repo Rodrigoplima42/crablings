@@ -1,0 +1,5 @@
+A lista muda enquanto olhando ainda vai ser usada.
+~
+Use olhando pela última vez antes de mudar a lista.
+~
+Ponha a linha println!("Lista: {olhando}"); antes da linha com push_str.

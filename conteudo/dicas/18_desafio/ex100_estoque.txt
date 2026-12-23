@@ -1,0 +1,10 @@
+Faça na ordem: ler_pedido, depois quanto, depois atender. A cada uma que ficar
+pronta, mais linhas passam.
+~
+Em ler_pedido, o map_err troca o erro do parse pelo seu, e o ? sai da função:
+quantidade.parse().map_err(|_| Erro::NaoENumero)?
+Depois, faça um match em acao.
+~
+Em quanto, use get e unwrap_or(&0), com um asterisco na frente.
+Em atender, faça um match em ler_pedido(texto)?. Nos dois casos, calcule quanto sobra
+e guarde com self.itens.insert(item, sobra). Antes de tirar, confira se há o bastante.

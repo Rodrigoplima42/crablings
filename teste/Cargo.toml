@@ -1,0 +1,8 @@
+[package]
+name = "teste"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[lib]
+path = "teste.rs"

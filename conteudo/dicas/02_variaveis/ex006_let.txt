@@ -1,0 +1,5 @@
+O Rust diz que não conhece idade. Onde ela é criada?
+~
+Falta a palavra let antes do nome.
+~
+A linha certa é: let idade = 30;

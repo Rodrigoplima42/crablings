@@ -1,0 +1,5 @@
+O que acontece com apelido quando a função termina?
+~
+Devolva o próprio texto. São dois & a menos: um no tipo e um no valor.
+~
+fn criar_apelido() -> String { e a última linha: apelido

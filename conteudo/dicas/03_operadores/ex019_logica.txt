@@ -1,0 +1,5 @@
+O Rust não usa as palavras and e or.
+~
+Troque cada palavra pelo símbolo da lista: são dois símbolos diferentes.
+~
+A linha certa é: let entra = tem_ingresso && (idade >= 16 || com_adulto);

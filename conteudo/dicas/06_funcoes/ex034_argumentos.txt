@@ -1,0 +1,5 @@
+Quantos valores a função pede? E quantos ela recebe?
+~
+Falta o preço, depois de uma vírgula.
+~
+A linha certa é: etiqueta("Bolo", 12);

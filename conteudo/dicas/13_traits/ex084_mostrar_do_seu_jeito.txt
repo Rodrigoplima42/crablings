@@ -1,0 +1,5 @@
+O método está pronto, mas nada diz que ele faz parte do trait Display.
+~
+Siga o modelo impl Trait for Tipo. O trait fica em fmt::Display.
+~
+A linha certa é: impl fmt::Display for Dinheiro {

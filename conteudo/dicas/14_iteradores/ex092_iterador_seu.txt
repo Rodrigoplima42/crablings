@@ -1,0 +1,10 @@
+Apague o todo!. O primeiro caso a tratar é o do fim, quando o atual chega a 0.
+~
+Guarde o número atual em uma variável, diminua o campo e devolva o que guardou.
+~
+if self.atual == 0 {
+    return None;
+}
+let numero = self.atual;
+self.atual -= 1;
+Some(numero)

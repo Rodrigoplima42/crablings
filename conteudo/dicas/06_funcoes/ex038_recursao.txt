@@ -1,0 +1,7 @@
+O que acontece quando a conta chega em zero?
+~
+Antes da conta, trate o caso em que numero é 0, sem chamar a função de novo.
+~
+if numero == 0 {
+    return 1;
+}

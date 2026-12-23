@@ -1,0 +1,5 @@
+O empréstimo do for permite mudar os itens?
+~
+Troque & por &mut.
+~
+A linha certa é: for preco in &mut precos {

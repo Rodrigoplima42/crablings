@@ -1,0 +1,5 @@
+O que acontece se dia for 3? E 4?
+~
+Acrescente uma opção que sirva para qualquer outro número.
+~
+A linha que falta é: _ => println!("Outro dia"),

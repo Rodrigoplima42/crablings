@@ -1,0 +1,5 @@
+A função existe, mas a main não tem permissão para usá-la.
+~
+Torne a função pública.
+~
+A linha certa é: pub fn preparar(prato: &str) -> String {

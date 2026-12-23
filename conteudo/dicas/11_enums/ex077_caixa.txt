@@ -1,0 +1,5 @@
+O que vai dentro do Option não pode ser a própria tarefa, e sim uma caixa com ela.
+~
+São dois lugares: o tipo do campo e o valor passado na main.
+~
+O campo é proxima: Option<Box<Tarefa>>, e o valor é Some(Box::new(ultima))

@@ -1,0 +1,5 @@
+A exclamação foi parar na linha de baixo. O que há no fim do nome?
+~
+Tire o Enter do fim. Uma chamada como nome.trim() não cabe dentro das chaves.
+~
+A linha certa é: println!("Oi, {}!", nome.trim());

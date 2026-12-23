@@ -1,0 +1,5 @@
+A lista precisa crescer. De que tipo ela é?
+~
+Falta uma palavrinha com exclamação antes do colchete.
+~
+A linha certa é: let mut compras = vec!["pão", "leite"];

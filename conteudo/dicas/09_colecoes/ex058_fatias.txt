@@ -1,0 +1,5 @@
+A fatia veio com um item a menos.
+~
+O fim fica de fora, então ele é a posição depois da última que você quer.
+~
+A linha certa é: let meio = &numeros[1..4];

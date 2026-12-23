@@ -1,0 +1,5 @@
+Procure na lista o símbolo usado no código. Ele está lá?
+~
+Em "maior ou igual", o sinal de maior vem antes do igual.
+~
+A linha certa é: let adulto = idade >= 18;

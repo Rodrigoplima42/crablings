@@ -1,0 +1,5 @@
+É a mesma diferença entre & e &mut dos empréstimos.
+~
+O método depositar muda o saldo. O self dele permite?
+~
+A linha certa é: fn depositar(&mut self, valor: i32) {

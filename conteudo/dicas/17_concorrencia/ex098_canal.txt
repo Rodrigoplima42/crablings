@@ -1,0 +1,5 @@
+As três threads terminam, mas o programa fica esperando. Ainda existe algum envio?
+~
+O envio original continua na main. Jogue-o fora depois de criar as threads.
+~
+Depois do primeiro for, escreva: drop(envio);

@@ -1,0 +1,6 @@
+A lista tem um quadrado e um triângulo, que são tipos diferentes.
+~
+Escreva o tipo da lista e ponha cada forma em uma caixa, com Box::new.
+~
+let formas: Vec<Box<dyn Forma>> = vec![Box::new(Quadrado(2.0)), ...];
+Faça o mesmo com o triângulo.

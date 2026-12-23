@@ -1,0 +1,5 @@
+O método usa self. De onde ele vem?
+~
+Falta o parâmetro que empresta o próprio valor.
+~
+A linha certa é: fn area(&self) -> u32 {

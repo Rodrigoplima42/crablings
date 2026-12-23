@@ -1,0 +1,10 @@
+O parse falha com um ParseIntError, mas a função promete um Erro.
+~
+Escreva o impl do texto acima, com uma função from que recebe o erro do parse e
+devolve Erro::NaoENumero.
+~
+impl From<ParseIntError> for Erro {
+    fn from(_: ParseIntError) -> Self {
+        Erro::NaoENumero
+    }
+}

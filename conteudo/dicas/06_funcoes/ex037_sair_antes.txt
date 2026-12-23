@@ -1,0 +1,5 @@
+O if não é a última coisa da função, então o valor dele não é o resultado.
+~
+Avise que a função deve terminar ali mesmo, devolvendo o 0.
+~
+Dentro do if, escreva: return 0;

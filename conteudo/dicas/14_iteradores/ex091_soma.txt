@@ -1,0 +1,5 @@
+O Rust pede que você escreva um tipo.
+~
+Escreva o tipo da variável total.
+~
+A linha certa é: let total: i32 = precos.iter().sum();

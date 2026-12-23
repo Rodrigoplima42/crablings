@@ -1,0 +1,5 @@
+O if quer uma pergunta, que dê true ou false. O que a linha dele faz?
+~
+Troque o = por ==.
+~
+A linha certa é: if palpite == segredo {

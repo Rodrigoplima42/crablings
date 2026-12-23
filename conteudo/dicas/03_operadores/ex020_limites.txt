@@ -1,0 +1,5 @@
+Quanto dá a soma? Esse número cabe em um u8?
+~
+Use nas duas variáveis um tipo em que 300 caiba.
+~
+Troque u8 por u16 nas duas linhas.

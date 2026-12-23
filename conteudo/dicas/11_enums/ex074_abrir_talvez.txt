@@ -1,0 +1,9 @@
+Não dá para somar 10 a algo que talvez não exista.
+~
+Faça um match em pontos, com um caso para Some e outro para None. Sem pontos, não há
+bônus.
+~
+match pontos {
+    Some(valor) => valor + 10,
+    None => 0,
+}

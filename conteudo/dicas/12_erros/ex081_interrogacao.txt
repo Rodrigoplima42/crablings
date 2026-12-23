@@ -1,0 +1,6 @@
+Se um parse falhar, o que somar vai devolver? Um i32 consegue dizer isso?
+~
+Mude o tipo do resultado para um Result, com o tipo do erro que está no use, e
+embrulhe a soma.
+~
+fn somar(a: &str, b: &str) -> Result<i32, ParseIntError> { e, no fim, Ok(a + b)

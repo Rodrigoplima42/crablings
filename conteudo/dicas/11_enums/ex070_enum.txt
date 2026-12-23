@@ -1,0 +1,5 @@
+Veja como a opção é escrita na linha do teste.
+~
+Falta o nome do tipo e dois pares de dois pontos.
+~
+A linha certa é: let caminho = Direcao::Sul;

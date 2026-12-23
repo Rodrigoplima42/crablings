@@ -1,0 +1,5 @@
+A segunda linha tenta guardar um número onde havia um texto.
+~
+Em vez de mudar a variável, crie outra com o mesmo nome.
+~
+A segunda linha começa com let: let idade = idade.parse::<i32>().unwrap();

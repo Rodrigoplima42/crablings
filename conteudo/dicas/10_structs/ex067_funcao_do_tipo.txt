@@ -1,0 +1,5 @@
+O ponto serve para um valor que já existe. Aqui, o que vem antes dele é um tipo.
+~
+Troque o ponto pelo símbolo usado em String::from.
+~
+A linha certa é: let pet = Pet::new("Mingau");

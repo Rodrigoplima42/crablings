@@ -1,0 +1,5 @@
+A função promete um i32, mas o Rust diz que ela não devolve nada.
+~
+Olhe o fim da linha da conta.
+~
+Apague o ponto e vírgula: largura * altura

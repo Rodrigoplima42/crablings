@@ -1,0 +1,5 @@
+A frase é usada de novo depois da chamada, mas a função ficou com ela.
+~
+São dois lugares: o tipo do parâmetro e o valor passado na chamada.
+~
+fn tamanho(texto: &String) -> usize { e, na main, tamanho(&frase)

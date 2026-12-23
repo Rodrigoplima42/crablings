@@ -1,0 +1,5 @@
+A função acrescenta uma letra ao texto. O empréstimo permite mudar?
+~
+Troque & por &mut nos dois lugares.
+~
+fn gritar(texto: &mut String) { e, na main, gritar(&mut frase);

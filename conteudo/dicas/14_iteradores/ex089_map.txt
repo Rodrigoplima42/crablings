@@ -1,0 +1,5 @@
+O resultado do map não foi guardado em lugar nenhum.
+~
+Junte tudo com collect e guarde em dezenas, que é uma lista de i32.
+~
+let dezenas: Vec<i32> = numeros.iter().map(|n| n * 10).collect();

@@ -1,0 +1,412 @@
+# Só para o editor entender os exercícios. O ./crablings não usa o cargo.
+[package]
+name = "exercicios"
+version = "0.0.0"
+edition = "2024"
+publish = false
+autobins = false
+
+[dependencies]
+teste = { path = "teste" }
+
+[workspace]
+
+[[bin]]
+name = "ex001_ola_mundo"
+path = "exercicios/01_comecando/ex001_ola_mundo.rs"
+
+[[bin]]
+name = "ex002_ponto_e_virgula"
+path = "exercicios/01_comecando/ex002_ponto_e_virgula.rs"
+
+[[bin]]
+name = "ex003_chaves"
+path = "exercicios/01_comecando/ex003_chaves.rs"
+
+[[bin]]
+name = "ex004_comentarios"
+path = "exercicios/01_comecando/ex004_comentarios.rs"
+
+[[bin]]
+name = "ex005_mostrar_valores"
+path = "exercicios/01_comecando/ex005_mostrar_valores.rs"
+
+[[bin]]
+name = "ex006_let"
+path = "exercicios/02_variaveis/ex006_let.rs"
+
+[[bin]]
+name = "ex007_mut"
+path = "exercicios/02_variaveis/ex007_mut.rs"
+
+[[bin]]
+name = "ex008_nome_nas_chaves"
+path = "exercicios/02_variaveis/ex008_nome_nas_chaves.rs"
+
+[[bin]]
+name = "ex009_tipos"
+path = "exercicios/02_variaveis/ex009_tipos.rs"
+
+[[bin]]
+name = "ex010_constante"
+path = "exercicios/02_variaveis/ex010_constante.rs"
+
+[[bin]]
+name = "ex011_sombra"
+path = "exercicios/02_variaveis/ex011_sombra.rs"
+
+[[bin]]
+name = "ex012_letra"
+path = "exercicios/02_variaveis/ex012_letra.rs"
+
+[[bin]]
+name = "ex013_tupla"
+path = "exercicios/02_variaveis/ex013_tupla.rs"
+
+[[bin]]
+name = "ex014_contas"
+path = "exercicios/03_operadores/ex014_contas.rs"
+
+[[bin]]
+name = "ex015_divisao"
+path = "exercicios/03_operadores/ex015_divisao.rs"
+
+[[bin]]
+name = "ex016_resto"
+path = "exercicios/03_operadores/ex016_resto.rs"
+
+[[bin]]
+name = "ex017_conversao"
+path = "exercicios/03_operadores/ex017_conversao.rs"
+
+[[bin]]
+name = "ex018_comparar"
+path = "exercicios/03_operadores/ex018_comparar.rs"
+
+[[bin]]
+name = "ex019_logica"
+path = "exercicios/03_operadores/ex019_logica.rs"
+
+[[bin]]
+name = "ex020_limites"
+path = "exercicios/03_operadores/ex020_limites.rs"
+
+[[bin]]
+name = "ex021_se"
+path = "exercicios/04_condicionais/ex021_se.rs"
+
+[[bin]]
+name = "ex022_senao_se"
+path = "exercicios/04_condicionais/ex022_senao_se.rs"
+
+[[bin]]
+name = "ex023_if_com_valor"
+path = "exercicios/04_condicionais/ex023_if_com_valor.rs"
+
+[[bin]]
+name = "ex024_match"
+path = "exercicios/04_condicionais/ex024_match.rs"
+
+[[bin]]
+name = "ex025_match_ou"
+path = "exercicios/04_condicionais/ex025_match_ou.rs"
+
+[[bin]]
+name = "ex026_para"
+path = "exercicios/05_lacos/ex026_para.rs"
+
+[[bin]]
+name = "ex027_enquanto"
+path = "exercicios/05_lacos/ex027_enquanto.rs"
+
+[[bin]]
+name = "ex028_loop"
+path = "exercicios/05_lacos/ex028_loop.rs"
+
+[[bin]]
+name = "ex029_pular"
+path = "exercicios/05_lacos/ex029_pular.rs"
+
+[[bin]]
+name = "ex030_acumular"
+path = "exercicios/05_lacos/ex030_acumular.rs"
+
+[[bin]]
+name = "ex031_para_tras"
+path = "exercicios/05_lacos/ex031_para_tras.rs"
+
+[[bin]]
+name = "ex032_criar"
+path = "exercicios/06_funcoes/ex032_criar.rs"
+
+[[bin]]
+name = "ex033_parametros"
+path = "exercicios/06_funcoes/ex033_parametros.rs"
+
+[[bin]]
+name = "ex034_argumentos"
+path = "exercicios/06_funcoes/ex034_argumentos.rs"
+
+[[bin]]
+name = "ex035_retorno"
+path = "exercicios/06_funcoes/ex035_retorno.rs"
+
+[[bin]]
+name = "ex036_sem_ponto_e_virgula"
+path = "exercicios/06_funcoes/ex036_sem_ponto_e_virgula.rs"
+
+[[bin]]
+name = "ex037_sair_antes"
+path = "exercicios/06_funcoes/ex037_sair_antes.rs"
+
+[[bin]]
+name = "ex038_recursao"
+path = "exercicios/06_funcoes/ex038_recursao.rs"
+
+[[bin]]
+name = "ex039_mover"
+path = "exercicios/07_posse/ex039_mover.rs"
+
+[[bin]]
+name = "ex040_emprestar"
+path = "exercicios/07_posse/ex040_emprestar.rs"
+
+[[bin]]
+name = "ex041_emprestar_para_mudar"
+path = "exercicios/07_posse/ex041_emprestar_para_mudar.rs"
+
+[[bin]]
+name = "ex042_asterisco"
+path = "exercicios/07_posse/ex042_asterisco.rs"
+
+[[bin]]
+name = "ex043_olhar_e_mudar"
+path = "exercicios/07_posse/ex043_olhar_e_mudar.rs"
+
+[[bin]]
+name = "ex044_um_de_cada_vez"
+path = "exercicios/07_posse/ex044_um_de_cada_vez.rs"
+
+[[bin]]
+name = "ex045_referencia_perdida"
+path = "exercicios/07_posse/ex045_referencia_perdida.rs"
+
+[[bin]]
+name = "ex046_laco_sem_perder"
+path = "exercicios/07_posse/ex046_laco_sem_perder.rs"
+
+[[bin]]
+name = "ex047_tempo_de_vida"
+path = "exercicios/07_posse/ex047_tempo_de_vida.rs"
+
+[[bin]]
+name = "ex048_dois_tipos"
+path = "exercicios/08_textos/ex048_dois_tipos.rs"
+
+[[bin]]
+name = "ex049_juntar"
+path = "exercicios/08_textos/ex049_juntar.rs"
+
+[[bin]]
+name = "ex050_acrescentar"
+path = "exercicios/08_textos/ex050_acrescentar.rs"
+
+[[bin]]
+name = "ex051_letras"
+path = "exercicios/08_textos/ex051_letras.rs"
+
+[[bin]]
+name = "ex052_tamanho"
+path = "exercicios/08_textos/ex052_tamanho.rs"
+
+[[bin]]
+name = "ex053_converter"
+path = "exercicios/08_textos/ex053_converter.rs"
+
+[[bin]]
+name = "ex054_teclado"
+path = "exercicios/08_textos/ex054_teclado.rs"
+
+[[bin]]
+name = "ex055_vetor"
+path = "exercicios/09_colecoes/ex055_vetor.rs"
+
+[[bin]]
+name = "ex056_posicao"
+path = "exercicios/09_colecoes/ex056_posicao.rs"
+
+[[bin]]
+name = "ex057_mudar_itens"
+path = "exercicios/09_colecoes/ex057_mudar_itens.rs"
+
+[[bin]]
+name = "ex058_fatias"
+path = "exercicios/09_colecoes/ex058_fatias.rs"
+
+[[bin]]
+name = "ex059_ordenar"
+path = "exercicios/09_colecoes/ex059_ordenar.rs"
+
+[[bin]]
+name = "ex060_mapa"
+path = "exercicios/09_colecoes/ex060_mapa.rs"
+
+[[bin]]
+name = "ex061_contar"
+path = "exercicios/09_colecoes/ex061_contar.rs"
+
+[[bin]]
+name = "ex062_conjunto"
+path = "exercicios/09_colecoes/ex062_conjunto.rs"
+
+[[bin]]
+name = "ex063_struct"
+path = "exercicios/10_structs/ex063_struct.rs"
+
+[[bin]]
+name = "ex064_campo"
+path = "exercicios/10_structs/ex064_campo.rs"
+
+[[bin]]
+name = "ex065_metodo"
+path = "exercicios/10_structs/ex065_metodo.rs"
+
+[[bin]]
+name = "ex066_metodo_que_muda"
+path = "exercicios/10_structs/ex066_metodo_que_muda.rs"
+
+[[bin]]
+name = "ex067_funcao_do_tipo"
+path = "exercicios/10_structs/ex067_funcao_do_tipo.rs"
+
+[[bin]]
+name = "ex068_mostrar_struct"
+path = "exercicios/10_structs/ex068_mostrar_struct.rs"
+
+[[bin]]
+name = "ex069_comparar_structs"
+path = "exercicios/10_structs/ex069_comparar_structs.rs"
+
+[[bin]]
+name = "ex070_enum"
+path = "exercicios/11_enums/ex070_enum.rs"
+
+[[bin]]
+name = "ex071_match_enum"
+path = "exercicios/11_enums/ex071_match_enum.rs"
+
+[[bin]]
+name = "ex072_com_dados"
+path = "exercicios/11_enums/ex072_com_dados.rs"
+
+[[bin]]
+name = "ex073_talvez"
+path = "exercicios/11_enums/ex073_talvez.rs"
+
+[[bin]]
+name = "ex074_abrir_talvez"
+path = "exercicios/11_enums/ex074_abrir_talvez.rs"
+
+[[bin]]
+name = "ex075_if_let"
+path = "exercicios/11_enums/ex075_if_let.rs"
+
+[[bin]]
+name = "ex076_let_else"
+path = "exercicios/11_enums/ex076_let_else.rs"
+
+[[bin]]
+name = "ex077_caixa"
+path = "exercicios/11_enums/ex077_caixa.rs"
+
+[[bin]]
+name = "ex078_unwrap"
+path = "exercicios/12_erros/ex078_unwrap.rs"
+
+[[bin]]
+name = "ex079_nao_ignore"
+path = "exercicios/12_erros/ex079_nao_ignore.rs"
+
+[[bin]]
+name = "ex080_ok_ou_erro"
+path = "exercicios/12_erros/ex080_ok_ou_erro.rs"
+
+[[bin]]
+name = "ex081_interrogacao"
+path = "exercicios/12_erros/ex081_interrogacao.rs"
+
+[[bin]]
+name = "ex082_erro_seu"
+path = "exercicios/12_erros/ex082_erro_seu.rs"
+
+[[bin]]
+name = "ex083_trait"
+path = "exercicios/13_traits/ex083_trait.rs"
+
+[[bin]]
+name = "ex084_mostrar_do_seu_jeito"
+path = "exercicios/13_traits/ex084_mostrar_do_seu_jeito.rs"
+
+[[bin]]
+name = "ex085_generico"
+path = "exercicios/13_traits/ex085_generico.rs"
+
+[[bin]]
+name = "ex086_so_quem_pode"
+path = "exercicios/13_traits/ex086_so_quem_pode.rs"
+
+[[bin]]
+name = "ex087_tipos_misturados"
+path = "exercicios/13_traits/ex087_tipos_misturados.rs"
+
+[[bin]]
+name = "ex088_closure"
+path = "exercicios/14_iteradores/ex088_closure.rs"
+
+[[bin]]
+name = "ex089_map"
+path = "exercicios/14_iteradores/ex089_map.rs"
+
+[[bin]]
+name = "ex090_filter"
+path = "exercicios/14_iteradores/ex090_filter.rs"
+
+[[bin]]
+name = "ex091_soma"
+path = "exercicios/14_iteradores/ex091_soma.rs"
+
+[[bin]]
+name = "ex092_iterador_seu"
+path = "exercicios/14_iteradores/ex092_iterador_seu.rs"
+
+[[bin]]
+name = "ex093_pub"
+path = "exercicios/15_modulos/ex093_pub.rs"
+
+[[bin]]
+name = "ex094_use"
+path = "exercicios/15_modulos/ex094_use.rs"
+
+[[bin]]
+name = "ex095_rc"
+path = "exercicios/16_ponteiros/ex095_rc.rs"
+
+[[bin]]
+name = "ex096_refcell"
+path = "exercicios/16_ponteiros/ex096_refcell.rs"
+
+[[bin]]
+name = "ex097_thread"
+path = "exercicios/17_concorrencia/ex097_thread.rs"
+
+[[bin]]
+name = "ex098_canal"
+path = "exercicios/17_concorrencia/ex098_canal.rs"
+
+[[bin]]
+name = "ex099_mutex"
+path = "exercicios/17_concorrencia/ex099_mutex.rs"
+
+[[bin]]
+name = "ex100_estoque"
+path = "exercicios/18_desafio/ex100_estoque.rs"

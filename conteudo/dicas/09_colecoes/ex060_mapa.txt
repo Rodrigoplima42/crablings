@@ -1,0 +1,5 @@
+O Rust não conhece HashMap. O que falta antes da main?
+~
+Ele fica em std::collections.
+~
+No começo do arquivo, escreva: use std::collections::HashMap;

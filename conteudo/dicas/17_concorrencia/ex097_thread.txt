@@ -1,0 +1,5 @@
+A closure usa numeros, que pertence à main.
+~
+Passe a posse da lista para a closure, com uma palavra antes das barras.
+~
+A linha certa é: let tarefa = thread::spawn(move || numeros.iter().sum::<i32>());

@@ -1,0 +1,7 @@
+A função avisa que algo deu errado, mas ninguém escuta.
+~
+Use o if let do texto acima e mostre o erro com println!.
+~
+if let Err(erro) = salvar("") {
+    println!("Erro: {erro}");
+}

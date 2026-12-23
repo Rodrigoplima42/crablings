@@ -1,0 +1,7 @@
+A main chama uma função que não existe. Use a própria main como modelo.
+~
+Comece com fn saudar() e um par de chaves.
+~
+fn saudar() {
+    println!("Bom dia!");
+}

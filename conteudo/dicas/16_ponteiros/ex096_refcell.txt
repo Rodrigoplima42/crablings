@@ -1,0 +1,5 @@
+O empréstimo guardado em olhando ainda existe quando a lista vai mudar.
+~
+Meça a lista sem guardar o empréstimo em uma variável.
+~
+Troque as duas linhas por: let quantos = placar.borrow().len();

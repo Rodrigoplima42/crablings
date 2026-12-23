@@ -1,0 +1,5 @@
+Compare com o jeito de escrever o tipo em um let.
+~
+Depois do nome do parâmetro, faltam dois pontos e o tipo.
+~
+A linha certa é: fn saudar(nome: &str) {

@@ -1,0 +1,5 @@
+O valor de pontos muda no meio do programa. Ela foi criada podendo mudar?
+~
+Acrescente mut na criação da variável.
+~
+A linha certa é: let mut pontos = 0;

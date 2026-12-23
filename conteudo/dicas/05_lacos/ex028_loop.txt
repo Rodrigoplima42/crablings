@@ -1,0 +1,5 @@
+O loop termina, mas o que ele guarda em achado?
+~
+Escreva, depois do break, o valor que deve ser devolvido.
+~
+A linha certa é: break numero;

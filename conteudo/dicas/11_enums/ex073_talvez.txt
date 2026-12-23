@@ -1,0 +1,5 @@
+A função promete um "talvez", mas devolve o número puro.
+~
+Embrulhe o número na opção que quer dizer "há um valor".
+~
+A linha certa é: return Some(numero);

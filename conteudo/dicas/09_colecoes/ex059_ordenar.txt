@@ -1,0 +1,5 @@
+O que o sort devolve? E onde fica a lista ordenada?
+~
+Crie a lista com mut e chame o sort sem guardar o resultado.
+~
+let mut notas = vec![7, 10, 4]; e depois notas.sort();

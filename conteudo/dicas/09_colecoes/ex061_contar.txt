@@ -1,0 +1,5 @@
+Na primeira vez que uma palavra aparece, ela ainda não está no mapa.
+~
+Use entry com a palavra e or_insert com o valor inicial, que é 0.
+~
+A linha certa é: *vezes.entry(palavra).or_insert(0) += 1;

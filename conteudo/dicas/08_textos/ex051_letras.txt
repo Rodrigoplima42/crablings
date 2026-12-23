@@ -1,0 +1,5 @@
+Troque os colchetes por uma sequência de chamadas: chars, nth e unwrap.
+~
+Comece com palavra.chars() e continue com um ponto e a próxima chamada.
+~
+A linha certa é: let primeira = palavra.chars().nth(0).unwrap();

@@ -1,0 +1,7 @@
+O let sozinho não diz o que fazer quando o nome não existe.
+~
+Antes do ponto e vírgula, acrescente else e um bloco com return.
+~
+let Some(nome) = nome else {
+    return "Olá, visitante!".to_string();
+};

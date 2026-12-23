@@ -1,0 +1,5 @@
+É a mesma regra das variáveis comuns.
+~
+A variável jogador precisa poder mudar.
+~
+Comece a linha com: let mut jogador = Jogador {

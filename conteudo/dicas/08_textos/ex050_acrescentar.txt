@@ -1,0 +1,5 @@
+"haha" é uma letra ou um texto?
+~
+Use o método que aceita um texto.
+~
+A linha certa é: risada.push_str("haha");

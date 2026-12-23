@@ -1,0 +1,6 @@
+A lista tem 3 notas. Qual é a posição da última?
+~
+O get devolve uma referência, então o valor reserva também é uma: &0. Um asterisco
+na frente de tudo pega o número por trás dela.
+~
+A linha certa é: *notas.get(posicao).unwrap_or(&0)

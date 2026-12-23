@@ -1,0 +1,5 @@
+Quantos valores um Retangulo guarda? Quantos ganharam nome no match?
+~
+Falta dar nome ao segundo valor.
+~
+A linha certa é: Forma::Retangulo(largura, altura) => largura * altura,

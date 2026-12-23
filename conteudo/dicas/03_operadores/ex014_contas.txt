@@ -1,0 +1,5 @@
+De um lado da conta há um número inteiro. E do outro?
+~
+Escreva o 3 como um número com casa decimal.
+~
+A linha certa é: let total = 3.0 * 2.5;

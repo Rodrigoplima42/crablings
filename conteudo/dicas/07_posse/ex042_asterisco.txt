@@ -1,0 +1,5 @@
+O que deve ser multiplicado: a referência ou o número para o qual ela aponta?
+~
+Escreva um asterisco antes do nome.
+~
+A linha certa é: *numero *= 2;

@@ -1,0 +1,39 @@
+#!/bin/sh
+raiz=$(cd "$(dirname "$0")" && pwd) || exit 1
+cache="$raiz/.cache"
+programa="$cache/crablings"
+
+if ! command -v rustc >/dev/null 2>&1; then
+    echo "Não encontrei o comando 'rustc'. Instale o Rust 1.85 ou mais novo." >&2
+    exit 1
+fi
+
+# Na primeira vez, e de novo sempre que o código do próprio crablings ou o Rust mudar.
+versao=$(rustc --version)
+if [ ! -x "$programa" ] || [ "$versao" != "$(cat "$cache/versao" 2>/dev/null)" ] ||
+    [ -n "$(find "$raiz/src" "$raiz/teste" -newer "$programa")" ]; then
+    echo "Preparando o crablings..." >&2
+    # Compila à parte e só depois troca, para não atrapalhar outro crablings aberto.
+    mkdir -p "$cache" && novo=$(mktemp -d "$cache/novo.XXXXXX") || exit 1
+    if ! rustc --edition 2024 --crate-type rlib --crate-name teste "$raiz/teste/teste.rs" --out-dir "$novo" ||
+        ! rustc --edition 2024 -O "$raiz/src/main.rs" -o "$novo/crablings"; then
+        rm -rf "${novo:?}"
+        echo "Não consegui compilar o crablings. Ele precisa do Rust 1.85 ou mais novo (o seu é: $versao)." >&2
+        exit 1
+    fi
+    echo "$versao" >"$novo/versao"
+    mv -f "$novo/libteste.rlib" "$novo/crablings" "$cache/" && mv -f "$novo/versao" "$cache/" && rmdir "$novo" || exit 1
+fi
+
+# Quem arruma a casa é este script, e não o programa, para valer também depois de um Ctrl+C.
+temporario=$(mktemp -d) || exit 1
+terminal=$(stty -g 2>/dev/null)
+arrumar() {
+    [ -n "$terminal" ] && stty "$terminal"
+    rm -rf "$temporario"
+}
+trap arrumar EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM HUP
+
+CRABLINGS_RAIZ="$raiz" CRABLINGS_TEMPORARIO="$temporario" "$programa" "$@"

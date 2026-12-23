@@ -1,0 +1,5 @@
+A lista é usada de novo depois do laço. Ela ainda está lá?
+~
+Empreste a lista ao for.
+~
+A linha certa é: for nome in &nomes {

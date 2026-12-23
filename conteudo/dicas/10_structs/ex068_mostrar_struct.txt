@@ -1,0 +1,5 @@
+O println! já está certo. Falta uma linha em cima da struct.
+~
+Peça ao Rust que crie o Debug.
+~
+Escreva #[derive(Debug)] na linha antes de struct Ponto {

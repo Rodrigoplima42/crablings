@@ -1,0 +1,5 @@
+A main copia a cor e depois compara as duas. O que falta no derive para isso?
+~
+Faltam duas capacidades da lista.
+~
+A linha certa é: #[derive(Debug, Clone, PartialEq)]

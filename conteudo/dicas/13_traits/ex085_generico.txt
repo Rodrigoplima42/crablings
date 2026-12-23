@@ -1,0 +1,5 @@
+Nem todo tipo sabe dizer se um valor é maior que outro.
+~
+Peça que T tenha a capacidade de ser comparado.
+~
+A linha certa é: fn maior<T: PartialOrd>(a: T, b: T) -> T {

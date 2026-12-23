@@ -1,0 +1,5 @@
+Que tipo de valor cada um dos lados dá?
+~
+Um lado dá um número e o outro dá um texto. O preço precisa ser um número.
+~
+A linha certa é: let preco = if socio { 10 } else { 20 };

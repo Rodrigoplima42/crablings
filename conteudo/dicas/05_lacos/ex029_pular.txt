@@ -1,0 +1,5 @@
+O que acontece com os números depois do 3?
+~
+O 3 deve ser pulado, sem encerrar o laço.
+~
+Troque break por continue.

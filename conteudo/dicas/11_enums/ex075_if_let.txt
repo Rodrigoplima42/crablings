@@ -1,0 +1,5 @@
+Leia de novo o nome dessa construção, no texto acima.
+~
+Falta uma palavra depois do if.
+~
+A linha certa é: if let Some(nome) = apelido {

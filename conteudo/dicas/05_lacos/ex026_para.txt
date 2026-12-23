@@ -1,0 +1,5 @@
+O programa para um número antes. O intervalo inclui o fim?
+~
+Acrescente um = para incluir o último número.
+~
+A linha certa é: for numero in 1..=3 {

@@ -1,0 +1,5 @@
+Olhe o símbolo entre o 1 e o 7.
+~
+Dentro do match, a barra é uma só.
+~
+A linha certa é: 1 | 7 => "descanso",

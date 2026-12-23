@@ -1,0 +1,5 @@
+O empréstimo de bia começa antes de ana terminar.
+~
+Só a ordem das linhas precisa mudar.
+~
+A ordem é: *ana += 50; depois let bia = &mut saldo; e por fim *bia -= 30;

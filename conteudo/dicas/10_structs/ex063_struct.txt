@@ -1,0 +1,5 @@
+Compare os campos da struct com os que foram preenchidos na main.
+~
+Falta o número de páginas. O valor esperado está no fim da main.
+~
+Acrescente a linha: paginas: 256,

@@ -1,0 +1,5 @@
+Uma lista não vira um conjunto sozinha.
+~
+Chame into_iter e depois collect.
+~
+A linha certa é: let unicos: HashSet<i32> = sorteados.into_iter().collect();

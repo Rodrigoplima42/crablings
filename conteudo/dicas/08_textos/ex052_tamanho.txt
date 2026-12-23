@@ -1,0 +1,5 @@
+O resultado deu 4, mas a palavra tem 3 letras. Qual delas ocupa mais espaço?
+~
+Troque len por duas chamadas seguidas.
+~
+A linha certa é: let letras = palavra.chars().count();
