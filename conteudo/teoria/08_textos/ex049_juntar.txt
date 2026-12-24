@@ -1,0 +1,23 @@
+Por que dois &str não se somam
+
+Juntar textos exige um lugar para colocar o resultado. Um &str é só uma
+janela, e não tem memória própria. O + do Rust usa o espaço do lado
+esquerdo, e por isso ali precisa haver um String, que é consumido:
+
+    let a = String::from("sol");
+    let b = a + " e " + "mar";
+    b   // "sol e mar"
+    a   // não compila
+
+O format! não tem essas regras. Ele empresta tudo, cria um texto novo e não
+consome ninguém. Aceita também números e os mesmos formatos do println!:
+
+    format!("{}-{:02}", "sala", 7)   // "sala-07"
+
+Quando são muitas partes em uma lista, há o join, que põe um separador entre
+elas:
+
+    ["a", "b", "c"].join("/")   // "a/b/c"
+
+Onde se erra: esperar que ele coloque espaços. Nem o + nem o format!
+acrescentam nada além do que você escreveu.

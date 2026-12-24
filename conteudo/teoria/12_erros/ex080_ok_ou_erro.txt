@@ -1,0 +1,27 @@
+Embrulhar a resposta
+
+O Result é um enum com duas opções, e cada uma carrega um tipo: Result<i32,
+String> tem um i32 dentro do Ok e um String dentro do Err. Quem recebe
+precisa abrir para saber qual dos dois veio.
+
+Como todo enum, o valor só existe com uma das opções em volta. Um i32
+sozinho não é um Result, e o Rust não o embrulha por você.
+
+    fn mes(n: u32) -> Result<&'static str, String> {
+        match n {
+            1 => Ok("janeiro"),
+            2 => Ok("fevereiro"),
+            _ => Err(format!("não existe o mês {n}")),
+        }
+    }
+
+    mes(2)              // Ok("fevereiro")
+    mes(13)             // Err("não existe o mês 13")
+    mes(13).is_err()    // true
+
+Escolha entre Option e Result pela pergunta que quem chama vai fazer. Se
+basta saber que não há, use Option. Se ele vai querer saber por quê, use
+Result.
+
+Onde se erra: no meio da função, o Err precisa do return. Sem ele, é só um
+valor solto dentro de um if.

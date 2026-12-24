@@ -1,0 +1,33 @@
+Três formas de receber self
+
+O primeiro parâmetro diz o que o método faz com o valor, e são as mesmas
+três opções de qualquer função: olhar, mudar ou ficar com ele.
+
+    struct Lista {
+        itens: Vec<i32>,
+    }
+
+    impl Lista {
+        fn total(&self) -> usize {
+            self.itens.len()
+        }
+        fn guardar(&mut self, item: i32) {
+            self.itens.push(item);
+        }
+        fn abrir(self) -> Vec<i32> {
+            self.itens
+        }
+    }
+
+    let mut lista = Lista { itens: vec![1] };
+    lista.guardar(2);
+    lista.total()   // 2
+    lista.abrir()   // [1, 2]
+
+O último, sem &, consome: depois dele, a lista não existe mais.
+
+Assim, a primeira linha de um método já conta o que esperar. Quem lê &self
+sabe que nada vai mudar.
+
+Onde se erra: a variável também precisa ser mut para chamar um método que
+muda. O erro pode estar em qualquer um dos dois lugares.

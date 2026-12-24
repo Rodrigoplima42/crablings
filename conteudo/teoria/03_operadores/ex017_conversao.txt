@@ -1,0 +1,22 @@
+O que o as pode perder
+
+O as converte de um tipo de número para outro, e nunca falha. É cômodo, mas
+também quer dizer que ele não avisa quando algo se perde.
+
+    3.99 as i32        // 3
+    -1_i32 as u8       // 255
+    300_i32 as u8      // 44
+    'a' as u32         // 97
+
+De decimal para inteiro, as casas são cortadas, sem arredondar. Para
+arredondar, use round antes. De um tipo grande para um pequeno, os bits que
+não cabem são jogados fora, e o número vira outro.
+
+Quando perder não é aceitável, há dois caminhos. O from só existe entre
+tipos em que tudo cabe, e o try_from devolve um "deu certo ou não":
+
+    f64::from(7)             // 7.0
+    u8::try_from(300).is_ok()   // false
+
+Onde se erra: o as vem antes das contas. Em a + b as f64, só o b é
+convertido. Use parênteses.

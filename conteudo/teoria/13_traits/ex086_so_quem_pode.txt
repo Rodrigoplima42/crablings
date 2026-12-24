@@ -1,0 +1,30 @@
+Pedir uma capacidade
+
+A função não quer saber qual é o tipo, e sim o que ele sabe fazer. Em
+algumas linguagens, basta o método existir com o nome certo. Em Rust, a
+promessa precisa ser explícita. Assim, dois métodos com o mesmo nome e
+sentidos diferentes nunca se confundem.
+
+O &impl Trait é um jeito curto de escrever uma função genérica. As duas
+abaixo são equivalentes:
+
+    use std::fmt::Display;
+
+    fn entre(x: &impl Display) -> String {
+        format!("[{x}]")
+    }
+
+    fn entre_longa<T: Display>(x: &T) -> String {
+        format!("[{x}]")
+    }
+
+    entre(&5)               // "[5]"
+    entre_longa(&"oi")      // "[oi]"
+    entre(&vec![1])         // não compila
+
+O último falha porque Vec não tem Display.
+
+Onde se erra: "the trait bound is not satisfied" diz qual tipo não cumpre
+qual promessa. São sempre as duas partes da solução: impl do trait, para o
+tipo. Quando o tipo não é seu nem o trait é, isso não é permitido, e o
+caminho é embrulhar o tipo em uma struct sua.

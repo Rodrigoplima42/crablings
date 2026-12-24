@@ -1,0 +1,24 @@
+Fixo ou flexível
+
+O array tem o tamanho escrito no tipo: [i32; 3] e [i32; 4] são tipos
+diferentes. Por isso ele cabe inteiro na variável, sem pedir memória à
+parte, e não tem como crescer.
+
+O Vec guarda os itens em outro lugar e pode mudar de tamanho. É o que se usa
+quase sempre.
+
+    let mut fila = vec!["Ana", "Rui"];
+    fila.insert(0, "Zé");
+    fila.pop()               // Some("Rui")
+    fila                     // ["Zé", "Ana"]
+    fila.contains(&"Ana")    // true
+    vec![0; 4]               // [0, 0, 0, 0]
+
+O vec! é uma macro que monta a lista e coloca os itens. Para começar vazia,
+há Vec::new().
+
+Todos os itens têm o mesmo tipo. Se a lista nasce vazia, o Rust espera o
+primeiro push para descobrir qual.
+
+Onde se erra: "no method named `push` found for array" diz tudo. O tipo
+entre crases é o que você tem, e não o que pensava ter.

@@ -1,0 +1,24 @@
+Seguir o endereço
+
+Uma referência é um valor por si só: um endereço. O asterisco vai até o que
+está nesse endereço. Isso se chama desreferenciar.
+
+    let mut a = 5;
+    let r = &mut a;
+    *r += 1;
+    *r = *r * 10;
+    a   // 60
+
+Somar 1 à referência não faria sentido, e o Rust não adivinha qual das duas
+coisas você quis.
+
+Então por que quase nunca se vê o asterisco? Porque o ponto o dispensa: em
+texto.len(), o Rust segue quantas referências forem necessárias até achar o
+método. O println! e as contas de leitura também aceitam referências, e &5 +
+1 dá 6.
+
+Sobram os casos em que você troca o valor inteiro, com =, += e parecidos, e
+as comparações entre uma referência e um valor.
+
+Onde se erra: o asterisco também é a multiplicação. O que conta é a posição:
+entre dois valores, multiplica. Na frente de um, segue.

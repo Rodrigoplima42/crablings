@@ -1,0 +1,21 @@
+Por que ele não mistura
+
+Muitas linguagens convertem o inteiro em decimal sem avisar. O Rust não
+converte nunca, porque nem toda conversão é inofensiva: um inteiro muito
+grande perde precisão ao virar decimal. Ele prefere que você decida.
+
+O tipo do número está em como ele é escrito. 3 é inteiro, e 3.0 é decimal,
+mesmo valendo o mesmo.
+
+    10.0 / 4.0         // 2.5
+    2.0_f64.powi(3)    // 8.0
+    9.0_f64.sqrt()     // 3.0
+    2_i32.pow(10)      // 1024
+
+O tipo pode vir grudado no número, como em 2_i32. É preciso quando se chama
+um método direto nele. E não há um sinal para potência: usa-se pow com
+inteiros e powi com decimais.
+
+Onde se erra: ler "cannot multiply `{integer}` by `{float}`" e procurar o
+erro no asterisco. A conta está certa, e o que não combina são os dois lados
+dela.

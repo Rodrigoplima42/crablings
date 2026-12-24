@@ -1,0 +1,23 @@
+A ausência no tipo
+
+Quem inventou o null o chamou de "erro de um bilhão de dólares". Ele cabe em
+qualquer variável, e o programa cai quando alguém o usa sem conferir. O Rust
+não tem null. Se um valor pode faltar, isso está escrito no tipo, e um i32 é
+sempre um número.
+
+O Option não tem nada de especial: é um enum comum, com duas opções, uma que
+carrega o valor e outra vazia.
+
+    fn achar(nomes: &[&str], inicio: char) -> Option<usize> {
+        nomes.iter().position(|nome| nome.starts_with(inicio))
+    }
+
+    achar(&["Ana", "Rui"], 'R')   // Some(1)
+    achar(&["Ana", "Rui"], 'Z')   // None
+    Some(3).is_some()             // true
+
+Muitos métodos da biblioteca respondem assim: o get, o pop, o find, o max.
+
+Onde se erra: um número e um "talvez um número" são tipos diferentes, e um
+não vira o outro sozinho. O valor precisa ser embrulhado para sair, assim
+como precisa ser aberto para entrar.

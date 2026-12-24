@@ -1,0 +1,26 @@
+Da mais exigente para a mais larga
+
+Em uma cadeia de else if, só um bloco roda: o primeiro cuja condição for
+verdadeira. Uma condição larga colocada antes esconde todas as mais
+específicas que vêm depois.
+
+A ordem também ajuda. Chegar ao segundo teste já quer dizer que o primeiro
+falhou, e não é preciso repetir isso:
+
+    let idade = 15;
+    if idade < 12 {
+        println!("criança");
+    } else if idade < 18 {
+        println!("adolescente");
+    } else {
+        println!("adulto");
+    }
+
+    // adolescente
+
+Vários if separados são outra coisa: cada um é testado por conta própria, e
+mais de um pode rodar.
+
+Onde se erra: este é um engano que o compilador não vê. O programa compila,
+roda e responde errado só em alguns casos. Teste sempre os valores das
+divisas, como 12 e 18 aqui.

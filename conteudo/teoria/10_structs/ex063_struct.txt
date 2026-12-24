@@ -1,0 +1,27 @@
+Dar nome às partes
+
+Uma tupla junta valores, mas quem lê precisa lembrar o que é cada posição. A
+struct dá nome a cada parte e ao conjunto, e o conjunto vira um tipo, como
+i32 ou String.
+
+O Rust não preenche nada sozinho. Se um campo ficasse com um zero que
+ninguém escolheu, o engano só apareceria mais tarde.
+
+    struct Filme {
+        nome: String,
+        ano: u32,
+    }
+
+    let nome = String::from("Duna");
+    let filme = Filme { nome, ano: 2021 };
+    filme.nome.len()   // 4
+    filme.ano + 1      // 2022
+
+Quando a variável tem o mesmo nome do campo, basta escrevê-la uma vez.
+
+O costume é o nome da struct com iniciais maiúsculas, sem _, e os campos em
+minúsculas.
+
+Onde se erra: usar &str em um campo. O compilador vai pedir um tempo de
+vida, porque a struct estaria guardando algo emprestado. Enquanto estiver
+aprendendo, guarde String.

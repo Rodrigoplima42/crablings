@@ -1,0 +1,23 @@
+O que o ponto e vírgula apaga
+
+Uma expressão tem valor. Com o ponto e vírgula, ela vira uma instrução, e o
+valor é descartado. Se isso acontece na última linha, o bloco fica sem
+valor, e ele passa a ser ().
+
+    fn cinco() -> i32 { 5 }
+
+    let com = { cinco() };
+    let sem = { cinco(); };
+    com   // 5
+    sem   // ()
+
+É a mesma regra em funções, no if, no match e em blocos soltos.
+
+A mensagem "expected `i32`, found `()`" aponta para o tipo prometido na
+seta, e não para o ponto e vírgula. O compilador costuma acrescentar uma
+sugestão: remova este ponto e vírgula. Vale a pena ler até o fim.
+
+Onde se erra: por hábito de outras linguagens, colocar ponto e vírgula em
+tudo. Um jeito de lembrar: com ele, faça. Sem ele, responda.
+
+O return é diferente: com ele, tanto faz, porque o valor já saiu da função.

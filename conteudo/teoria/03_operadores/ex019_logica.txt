@@ -1,0 +1,21 @@
+Parar cedo
+
+&& e || avaliam da esquerda para a direita e param assim que a resposta está
+decidida. No &&, se o primeiro lado é falso, o segundo nem é olhado. No ||,
+se o primeiro é verdadeiro, também não.
+
+Isso serve de proteção. Dividir por zero derrubaria o programa, mas aqui a
+divisão nunca acontece:
+
+    let pessoas = 0;
+    pessoas > 0 && 100 / pessoas > 10   // false
+
+Sem parênteses, o ! vem primeiro, depois as comparações, depois o &&, e por
+último o ||.
+
+Os dois lados precisam ser bool. Um número ou um texto não valem como
+verdadeiro ou falso.
+
+Onde se erra: negar uma condição composta. O contrário de "tem sol e tem
+praia" não é "não tem sol e não tem praia": basta faltar um dos dois. Ou
+seja, !(a && b) é o mesmo que !a || !b.

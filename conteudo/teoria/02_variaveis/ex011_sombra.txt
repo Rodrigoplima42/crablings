@@ -1,0 +1,27 @@
+Sombra não é mudança
+
+Ao usar let de novo com o mesmo nome, você não altera a variável antiga:
+cria outra, que a encobre. As duas não têm relação, e por isso o tipo pode
+ser diferente.
+
+    let texto = "abc";
+    let texto = texto.len();
+    texto * 2   // 6
+
+O lado direito é calculado antes, quando o nome ainda se refere à antiga.
+
+A sombra respeita os blocos. O que nasce dentro das chaves acaba nelas, e a
+de fora reaparece:
+
+    let x = 1;
+    {
+        let x = 50;
+        println!("{x}");   // 50
+    }
+    x   // 1
+
+A diferença para o mut: com ele, é a mesma variável, com o mesmo tipo,
+recebendo outro valor. Com a sombra, a nova também não muda, a não ser que
+você peça.
+
+Onde se erra: usar sombra sem querer, achando que está mudando a de fora.

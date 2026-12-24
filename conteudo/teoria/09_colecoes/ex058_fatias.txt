@@ -1,0 +1,22 @@
+Uma janela para a lista
+
+Uma fatia não copia nada. Ela guarda dois números, onde começa e quantos
+itens tem, e olha para a lista original. Pegar uma fatia de um milhão de
+itens custa o mesmo que pegar uma de dois.
+
+Você já conhece uma: o &str é uma fatia de texto.
+
+    let dias = ["seg", "ter", "qua", "qui", "sex"];
+    &dias[..2]        // ["seg", "ter"]
+    &dias[3..]        // ["qui", "sex"]
+    dias[1..4].len()  // 3
+
+O tamanho é o fim menos o começo. Um dos lados pode ser omitido, e vale o
+extremo.
+
+Em parâmetros, prefira &[i32] a &Vec<i32>. A função passa a aceitar listas,
+arrays e pedaços deles, sem mudar nada dentro.
+
+Onde se erra: contar as posições a partir do 1, ou esquecer que o fim fica
+de fora. E uma fatia que passa do tamanho derruba o programa. O get também
+aceita um intervalo e responde com um Option.

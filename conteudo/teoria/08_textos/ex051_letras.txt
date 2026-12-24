@@ -1,0 +1,20 @@
+Por que texto[0] não existe
+
+Na memória, um texto é uma fila de bytes, em um formato chamado UTF-8. As
+letras sem acento ocupam 1 byte, as com acento ocupam 2, e um emoji ocupa 4.
+A posição 0 seria um byte, e não necessariamente uma letra.
+
+O Rust poderia devolver o byte, e você teria meia letra. Ou poderia contar
+letra por letra, e uma operação que parece instantânea seria lenta em textos
+longos. Preferiu não oferecer os colchetes, e fazer você dizer o que quer.
+
+    "maçã".chars().last()          // Some('ã')
+    "maçã".chars().rev().collect::<String>()   // "ãçam"
+    "maçã".bytes().count()         // 6
+    &"banana"[1..4]                // "ana"
+
+O último usa posições em bytes. Funciona quando se sabe onde as letras
+começam.
+
+Onde se erra: cortar no meio de uma letra com acento. O programa cai, com
+"not a char boundary". Para achar uma posição segura, use find.

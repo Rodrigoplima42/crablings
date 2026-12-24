@@ -1,0 +1,21 @@
+Por que a exclamação
+
+A exclamação avisa que aquilo é uma macro, e não uma função. Uma macro
+escreve código no seu lugar, antes de o programa ser compilado. O println!
+precisa ser uma porque aceita qualquer quantidade de valores e confere o
+texto na hora de compilar, o que uma função do Rust não consegue fazer.
+
+    println!("sol\nmar");
+
+    // sol
+    // mar
+
+O \n dentro das aspas pula a linha. E println!(), sem nada, só pula uma.
+
+Antes de rodar, o programa passa pelo compilador, o rustc, que confere o
+arquivo inteiro. Se algo estiver errado, nada roda. Ele fala em inglês, mas
+costuma dizer onde está o problema e como consertar. A tecla d traduz o erro
+atual.
+
+Onde se erra: achar que o compilador está implicando. Em Rust, quase tudo o
+que daria errado com o programa rodando aparece antes, nessa hora.

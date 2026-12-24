@@ -1,0 +1,22 @@
+Por que não mudar é o normal
+
+Na maioria das linguagens, tudo pode mudar, a não ser que você proíba. O
+Rust inverteu: nada muda, a não ser que você permita. Assim, quem lê um let
+sem mut sabe que aquele valor é o mesmo até o fim, sem procurar no resto do
+código.
+
+    let mut vidas = 3;
+    vidas -= 1;
+    vidas   // 2
+
+    let limite = 10;
+    limite += 1;   // não compila
+
+O mut é da variável, e não do valor. E ele permite trocar o valor, mas não o
+tipo: um inteiro continua sendo inteiro.
+
+Essa escolha é parte do que faz o Rust ser seguro. Muitos defeitos nascem de
+algo que mudou sem ninguém esperar.
+
+Onde se erra: colocar mut em tudo por garantia. O compilador avisa quando
+ele sobra. Comece sem, e acrescente quando ele reclamar.

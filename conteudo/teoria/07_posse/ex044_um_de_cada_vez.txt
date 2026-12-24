@@ -1,0 +1,25 @@
+Exclusividade
+
+Um &mut é exclusivo: enquanto ele está em uso, nem outro &mut nem um & podem
+existir. Quem tem essa referência sabe que mais ninguém vai mexer no valor,
+nem mesmo o dono.
+
+Isso elimina uma família de defeitos em que duas partes do programa alteram
+a mesma coisa sem saber uma da outra. É também o que permite ao Rust usar
+várias threads sem medo, como você verá no fim do curso.
+
+    let mut nota = 5;
+    let professor = &mut nota;
+    *professor += 2;
+    nota += 1;
+    nota   // 8
+
+O primeiro empréstimo acaba no último uso dele, e a variável volta a ficar
+livre.
+
+Para mudar duas partes diferentes da mesma lista, há métodos que as separam,
+como split_at_mut. Dois campos diferentes de uma struct também podem ser
+emprestados juntos.
+
+Onde se erra: criar todas as referências no começo, por organização. Crie
+cada uma perto de onde é usada.

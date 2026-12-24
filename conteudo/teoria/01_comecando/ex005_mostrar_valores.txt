@@ -1,0 +1,23 @@
+O texto é um molde
+
+O primeiro texto do println! é um molde, e precisa estar escrito ali, entre
+aspas. É lendo o molde que o compilador conta as lacunas e confere se há um
+valor para cada uma.
+
+    let nome = "Bia";
+    println!(nome);       // não compila
+    println!("{nome}");   // Bia
+
+Dentro das chaves, depois de dois pontos, vai o jeito de mostrar:
+
+    println!("{:.2}", 3.14159);   // 3.14
+    println!("{:>5}|", 42);       //    42|
+    println!("{:05}", 42);        // 00042
+
+O .2 é o número de casas, o >5 alinha à direita em 5 espaços, e o 05
+completa com zeros.
+
+Para mostrar uma chave de verdade, escreva-a duas vezes: {{ e }}.
+
+Onde se erra: valores a mais também são erro. O Rust prefere reclamar a
+deixar passar algo que você provavelmente esqueceu de mostrar.

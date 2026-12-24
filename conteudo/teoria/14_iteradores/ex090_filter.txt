@@ -1,0 +1,23 @@
+Contando os &
+
+O filter precisa decidir sobre o item sem tomá-lo, porque ele ainda vai
+seguir na linha. Por isso, mostra uma referência a ele. Se o item já era uma
+referência, vindo do iter, são duas.
+
+O sinal de cada camada pode ser tirado de três jeitos, com o mesmo
+resultado:
+
+    let n = [3, 8, 6];
+    n.iter().filter(|x| **x % 2 == 0).count()    // 2
+    n.iter().filter(|&&x| x % 2 == 0).count()    // 2
+    n.into_iter().filter(|x| x % 2 == 0).count() // 2
+
+No segundo, o padrão com && desmonta as camadas já no parâmetro. No
+terceiro, o into_iter entrega os próprios números, e sobra uma camada só,
+que as contas aceitam.
+
+As comparações são mais rígidas que as contas: os dois lados precisam ter o
+mesmo número de &.
+
+Onde se erra: quando a transformação e a escolha andam juntas, há o
+filter_map, que recebe um Option. Só os Some seguem em frente.

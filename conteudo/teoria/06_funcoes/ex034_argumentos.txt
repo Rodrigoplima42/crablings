@@ -1,0 +1,23 @@
+Parâmetros e argumentos
+
+Parâmetro é a variável que está na definição, e argumento é o valor que vai
+na chamada. O primeiro argumento vai para o primeiro parâmetro, e assim por
+diante.
+
+O Rust é rígido nisso. Não há valores padrão, não dá para passar pelo nome,
+e duas funções não podem ter o mesmo nome com parâmetros diferentes. O que
+está escrito na chamada é exatamente o que a função recebe.
+
+    fn desconto(preco: i32, porcento: i32) -> i32 {
+        preco - preco * porcento / 100
+    }
+
+    desconto(200, 10)   // 180
+    desconto(10, 200)   // -10
+
+A segunda chamada está trocada, e o compilador não tem como saber: os dois
+são i32.
+
+Onde se erra: é por isso que a ordem merece cuidado quando os tipos são
+iguais. Se forem muitos valores, uma struct, com nome em cada campo, evita a
+confusão.

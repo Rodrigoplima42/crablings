@@ -1,0 +1,26 @@
+Sair cedo, com o valor na mão
+
+O if let tem um inconveniente: o valor só existe dentro do bloco. Com três
+coisas para abrir, o código vai entrando cada vez mais. O let com else
+inverte: trata a ausência primeiro, e o nome vale daí em diante.
+
+    fn dominio(email: &str) -> &str {
+        let Some((_, depois)) = email.split_once('@') else {
+            return "sem domínio";
+        };
+        depois
+    }
+
+    dominio("ana@site.com")   // "site.com"
+    dominio("ana")            // "sem domínio"
+
+O bloco do else não pode simplesmente terminar. Se terminasse, a linha
+seguinte usaria um nome sem valor. Ele precisa ir embora: com return, break,
+continue ou derrubando o programa.
+
+Um let comum só aceita padrões que nunca falham, como (a, b) para uma tupla.
+Os que podem falhar são chamados de refutáveis, e é essa a palavra da
+mensagem de erro.
+
+Onde se erra: há um ponto e vírgula depois da chave do else. Tudo aquilo é
+um let só.

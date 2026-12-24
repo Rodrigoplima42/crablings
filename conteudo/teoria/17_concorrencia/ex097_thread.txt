@@ -1,0 +1,28 @@
+Quem dura mais
+
+Uma thread nova pode continuar rodando depois que a função que a criou já
+terminou. Se ela só tivesse emprestado uma lista daquela função, estaria
+olhando para algo que não existe mais. O move resolve entregando a posse.
+
+Se você quer apenas emprestar, precisa garantir que as threads acabem antes.
+É o que o thread::scope faz: ele só termina quando todas terminarem.
+
+    use std::thread;
+
+    let v = vec![1, 2, 3, 4];
+    let total: i32 = thread::scope(|s| {
+        let a = s.spawn(|| v[..2].iter().sum::<i32>());
+        let b = s.spawn(|| v[2..].iter().sum::<i32>());
+        a.join().unwrap() + b.join().unwrap()
+    });
+    total     // 10
+    v.len()   // 4
+
+As duas metades são somadas ao mesmo tempo, e a lista continua sua.
+
+O join devolve um Result porque a thread pode ter caído. O resto do programa
+sobrevive a isso.
+
+Onde se erra: sem o join, a main pode acabar antes, e as threads são
+encerradas no meio. E a ordem em que elas imprimem muda de uma vez para
+outra.

@@ -1,0 +1,28 @@
+Mudar sem tirar do lugar
+
+Com &mut, o laço recebe, a cada volta, permissão para escrever em um item. A
+lista continua sendo sua, e nada é copiado.
+
+A referência leva ao lugar do item, e o asterisco escreve nele. Quando se
+chama um método, o ponto já segue a referência:
+
+    let mut nomes = vec!["ana".to_string(), "rui".to_string()];
+    for nome in &mut nomes {
+        nome.push('!');
+    }
+    nomes   // ["ana!", "rui!"]
+
+É possível também percorrer pelas posições, com 0..lista.len(), e usar os
+colchetes. Serve quando você precisa do número. Mas, se quer os dois, há o
+enumerate:
+
+    for (i, nota) in [7, 9].iter().enumerate() {
+        println!("{i}: {nota}");
+    }
+
+    // 0: 7
+    // 1: 9
+
+Onde se erra: acrescentar ou tirar itens da própria lista dentro do for. Ela
+está emprestada para o laço, e o compilador não deixa. Para tirar os que não
+servem, use retain.

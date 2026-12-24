@@ -1,0 +1,24 @@
+Dar nome a um bloco
+
+Uma função junta instruções sob um nome. Criá-la não roda nada: ela só roda
+quando é chamada, e a cada chamada roda inteira. Depois, o programa volta
+para o ponto de onde saiu.
+
+    fn separador() {
+        println!("{}", "-".repeat(10));
+    }
+
+    separador();   // ----------
+
+A vantagem é escrever uma vez e usar em vários lugares. Se algo mudar, muda
+em um lugar só, e o nome ainda explica o que o bloco faz.
+
+A ordem no arquivo não importa, porque o compilador lê tudo antes. A main é
+só a que o sistema chama primeiro.
+
+O costume é usar minúsculas, com _ entre as palavras, e verbos:
+calcular_total, mostrar_menu.
+
+Onde se erra: esquecer os parênteses na chamada. Sem eles, você está falando
+da função, e não mandando que ela rode. Nada acontece, e o Rust só dá um
+aviso.

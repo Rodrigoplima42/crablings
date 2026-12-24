@@ -1,0 +1,30 @@
+Decidir com o programa rodando
+
+Em uma função genérica, o compilador sabe o tipo exato em cada chamada. Em
+uma lista misturada, isso é impossível: o item da vez pode ser qualquer um.
+O dyn guarda, junto do endereço do valor, uma tabela com os métodos dele, e
+a escolha é feita na hora.
+
+O Box entra porque os tipos têm tamanhos diferentes, e os itens de uma lista
+precisam ocupar o mesmo espaço.
+
+    trait Bicho {
+        fn som(&self) -> &str;
+    }
+    struct Gato;
+    struct Cao;
+    impl Bicho for Gato {
+        fn som(&self) -> &str { "miau" }
+    }
+    impl Bicho for Cao {
+        fn som(&self) -> &str { "au" }
+    }
+
+    let casa: [&dyn Bicho; 2] = [&Gato, &Cao];
+    casa[1].som()   // "au"
+
+Uma referência também serve no lugar do Box, se alguém de fora for o dono.
+
+Onde se erra: esquecer de escrever o tipo da lista. Sem ele, o Rust olha o
+primeiro item e decide que todos são daquele tipo. E, se as opções são
+poucas e conhecidas, um enum costuma ser mais simples.

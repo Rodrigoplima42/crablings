@@ -9,8 +9,8 @@ snakelings.
 
 > [!IMPORTANT]
 > - **Tudo aqui foi gerado por IA:** o código, os exercícios, as soluções, as
->   dicas, a logo e este texto, com o Claude Code, da Anthropic. Pode haver
->   erros.
+>   dicas, a teoria, a logo e este texto, com o Claude Code, da Anthropic. Pode
+>   haver erros.
 > - **Só funciona em Linux.**
 > - **Inspirado no [rustlings](https://github.com/rust-lang/rustlings)**, o
 >   projeto que deu origem à ideia. Este não é uma tradução dele: os exercícios
@@ -37,6 +37,7 @@ progresso ficam só no seu computador: o git ignora os dois.
 | Tecla | O que faz |
 |-------|-----------|
 | `d` | **Dica.** Explica em português o erro atual e mostra uma dica. Aperte de novo para a próxima, cada vez mais direta |
+| `e` | **Teoria.** Explica o que está por trás do exercício, com outro exemplo e os enganos mais comuns. Aperte de novo para voltar |
 | `n` | Vai para o próximo, depois que o exercício passa |
 | `p` | Pula o exercício e deixa para depois |
 | `l` | Mostra o progresso e permite ir para qualquer exercício |
@@ -44,8 +45,8 @@ progresso ficam só no seu computador: o git ignora os dois.
 | `t` | Reseta tudo: devolve todos os exercícios ao original e zera o progresso (pede para digitar `sim`) |
 | `s` | Sai. O progresso fica salvo |
 
-Também há comandos avulsos, como `./crablings rodar 12` e
-`./crablings dica 12`. Veja todos com `./crablings ajuda`.
+Também há comandos avulsos, como `./crablings rodar 12`, `./crablings dica 12` e
+`./crablings teoria 12`. Veja todos com `./crablings ajuda`.
 
 Abra no editor a pasta `crablings`, e não um arquivo solto: é assim que o
 rust-analyzer entende os exercícios. Para rodar um deles sem o crablings:
@@ -90,8 +91,11 @@ função que chama a si mesma sem parar. Os outros avisos não aparecem.
   `exercicios/`, e só o que ainda não existe lá é copiado.
 - `conteudo/solucoes`: uma solução para cada exercício.
 - `conteudo/dicas`: as dicas, da mais leve à mais direta, separadas por `~`.
+- `conteudo/teoria`: a teoria de cada exercício. A primeira linha é o título, e as
+  linhas recuadas com 4 espaços são código.
 - `teste/teste.rs`: a verificação que os exercícios usam.
 - `src/explicador.rs`: a explicação de cada erro.
+- `src/realce.rs`: as cores dos exemplos de código da teoria.
 - `Cargo.toml`: a lista dos exercícios, só para o editor e o `cargo`. Um
   exercício novo precisa entrar nela.
 - `logo.svg` e `icone.svg`: a logo, com e sem o nome.
@@ -102,7 +106,8 @@ A ordem é a do nome dos arquivos. No cabeçalho de um exercício, o bloco
 
 Depois de mudar algo, rode `./crablings validar`, ou
 `./crablings validar 12 13` para conferir só alguns: ele confere se todo
-original falha, se toda solução passa e se todo erro tem explicação.
+original falha, se toda solução passa, se todo erro tem explicação e se nenhuma
+teoria está faltando.
 
 ## Licença
 

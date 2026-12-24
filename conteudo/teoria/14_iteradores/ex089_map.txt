@@ -1,0 +1,25 @@
+Uma linha de montagem parada
+
+O map devolve outro iterador, que sabe de onde tirar os itens e o que fazer
+com cada um. Nada acontece até alguém pedir. Quem pede é o consumidor, no
+fim da linha: um for, uma soma, o collect.
+
+A vantagem é que cada item percorre a linha inteira, um por vez, sem listas
+intermediárias:
+
+    let nomes = ["ana", "rui"];
+    let dobro: Vec<String> = nomes.iter().map(|n| n.repeat(2)).collect();
+    dobro      // ["anaana", "ruirui"]
+
+    let tamanhos = nomes.iter().map(|n| n.len()).collect::<Vec<_>>();
+    tamanhos   // [3, 3]
+
+O tipo precisa ser dito em algum lugar, porque o collect monta quase
+qualquer coleção. No segundo caso, o _ pede ao Rust que descubra o tipo dos
+itens.
+
+O iter empresta os itens, e a lista original continua inteira.
+
+Onde se erra: usar o map para fazer algo, como mostrar na tela. Para isso
+existe o for. O map é para transformar, e o aviso "iterators are lazy"
+lembra que falta alguém pedindo.

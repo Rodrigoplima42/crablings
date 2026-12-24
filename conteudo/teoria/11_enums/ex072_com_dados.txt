@@ -1,0 +1,32 @@
+Cada opção com os seus dados
+
+Em muitas linguagens, um enum é só uma lista de nomes. Em Rust, cada opção
+pode levar dados próprios, de tipos e quantidades diferentes. O valor é uma
+opção e o que ela carrega.
+
+Isso evita um problema comum: uma struct com campos que só fazem sentido em
+alguns casos, e que ficam vazios nos outros.
+
+    enum Mensagem {
+        Texto(String),
+        Foto { largura: u32, altura: u32 },
+        Sair,
+    }
+
+    fn peso(m: &Mensagem) -> u32 {
+        match m {
+            Mensagem::Texto(t) => t.len() as u32,
+            Mensagem::Foto { largura, altura } => largura * altura,
+            Mensagem::Sair => 0,
+        }
+    }
+
+    peso(&Mensagem::Texto("oi".to_string()))            // 2
+    peso(&Mensagem::Foto { largura: 4, altura: 3 })     // 12
+    peso(&Mensagem::Sair)                               // 0
+
+O match abre a opção e dá nome ao que há nela. Fora dele, não há como ler os
+dados: o compilador não sabe qual opção é.
+
+Onde se erra: o padrão precisa ter tantos nomes quantos forem os dados. O
+que não interessa vira _.

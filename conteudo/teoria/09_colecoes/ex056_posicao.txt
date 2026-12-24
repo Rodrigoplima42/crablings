@@ -1,0 +1,24 @@
+Certeza ou pergunta
+
+Os colchetes dizem "sei que existe". Se não existir, é um defeito do
+programa, e ele cai com "index out of bounds". Em C, a mesma leitura
+devolveria o que estivesse na memória ao lado, e isso já causou muitas
+falhas de segurança.
+
+O get diz "existe?". A resposta é um Option, e o compilador não deixa você
+usar o valor sem tratar o caso vazio.
+
+    let cores = ["azul", "verde"];
+    cores.get(1)      // Some("verde")
+    cores.get(9)      // None
+    cores.first()     // Some("azul")
+    cores[9 % 2]      // "verde"
+
+Use os colchetes quando a posição vem de um cálculo seu, e o get quando ela
+vem de fora.
+
+A posição é sempre um usize, o tipo de inteiro do tamanho dos endereços do
+computador. Um i32 precisa ser convertido com as.
+
+Onde se erra: o get entrega uma referência ao item, e não o item. Se você
+precisa do valor, use o asterisco ou o copied.

@@ -1,0 +1,23 @@
+Quando não se sabe quantas voltas
+
+Use for quando há uma sequência para percorrer, e while quando só se sabe a
+hora de parar. Quantos meses um dinheiro leva para dobrar, rendendo 10% ao
+mês?
+
+    let mut valor = 100.0;
+    let mut meses = 0;
+    while valor < 200.0 {
+        valor *= 1.1;
+        meses += 1;
+    }
+    meses   // 8
+
+A condição é testada antes de cada volta. Se já começa falsa, o bloco não
+roda nenhuma vez.
+
+O Rust não tem ++ nem --. É uma escolha: eles mudam a variável e dão um
+valor ao mesmo tempo, o que causa confusão. Use += 1 e -= 1.
+
+Onde se erra: esquecer a linha que aproxima o fim. O programa fica ali para
+sempre, e o crablings o interrompe depois de alguns segundos. No terminal,
+Ctrl+C faz isso.

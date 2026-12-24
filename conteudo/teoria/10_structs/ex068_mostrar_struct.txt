@@ -1,0 +1,24 @@
+Duas formas de virar texto
+
+Há dois públicos para um valor em forma de texto. O {} é para quem usa o
+programa, e só você sabe como ele deve aparecer. O {:?} é para quem
+programa, e aí basta mostrar o que há dentro. Essa segunda o Rust sabe
+escrever sozinho, se você pedir.
+
+    #[derive(Debug)]
+    struct Par {
+        nome: String,
+        valor: Option<i32>,
+    }
+
+    let par = Par { nome: "a".to_string(), valor: Some(1) };
+    println!("{par:?}");    // Par { nome: "a", valor: Some(1) }
+    println!("{:?}", "a\n");  // "a\n"
+
+O segundo caso mostra uma utilidade: caracteres invisíveis aparecem.
+
+Com {:#?}, a saída vem em várias linhas, melhor para valores grandes. E a
+macro dbg! mostra o valor junto com a linha do código.
+
+Onde se erra: todos os campos também precisam ter Debug. Se um deles for um
+tipo seu, derive nele também.

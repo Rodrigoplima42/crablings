@@ -1,0 +1,23 @@
+Um pacote sem nomes
+
+A tupla é o jeito mais rápido de juntar valores. O tipo dela é a lista dos
+tipos, entre parênteses, como (&str, i32), e o tamanho não muda.
+
+Além da posição, dá para abrir a tupla de uma vez, dando um nome a cada
+parte. Costuma ser mais claro:
+
+    let ponto = (3, 7);
+    let (x, y) = ponto;
+    x + y       // 10
+    ponto.1     // 7
+    (1, 2) == (1, 2)   // true
+
+É com ela que uma função devolve mais de um valor.
+
+A tupla vazia, (), tem um papel especial: é o "nada" do Rust, o que uma
+função devolve quando não devolve coisa alguma. Você vai encontrá-la em
+mensagens de erro.
+
+Onde se erra: contar a partir do 1. A posição diz a distância até o começo,
+e o primeiro está a zero passos. E, se as partes precisam de explicação,
+prefira uma struct, que dá nome a cada uma.

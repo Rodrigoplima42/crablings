@@ -1,0 +1,21 @@
+Para que serve o resto
+
+A divisão diz quantas vezes um número cabe no outro, e o % diz o que sobrou.
+Os dois se completam: 135 minutos são 2 horas e 15 minutos.
+
+    135 % 60        // 15
+    1234 % 10       // 4
+    (22 + 5) % 24   // 3
+
+O resto por 10 é o último algarismo. Resto zero quer dizer "divide
+certinho", ou seja, é múltiplo. E o resto faz uma contagem dar a volta, como
+as horas do relógio: 5 horas depois das 22 são 3.
+
+Onde se erra: com números negativos, o resto também fica negativo. Quando
+você quer sempre um valor positivo, existe o rem_euclid:
+
+    -7 % 3                 // -1
+    (-7_i32).rem_euclid(3) // 2
+
+Por isso, para saber se um número é ímpar, pergunte se o resto é diferente
+de zero, e não se é igual a 1.

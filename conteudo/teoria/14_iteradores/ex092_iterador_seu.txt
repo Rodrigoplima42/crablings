@@ -1,0 +1,29 @@
+Um método, dezenas de brindes
+
+O trait Iterator exige só o next. Todo o resto, como map, filter, sum, zip e
+collect, já vem pronto, escrito em cima dele. Ao ensinar o seu tipo a dar um
+passo, você ganha tudo de uma vez.
+
+O estado fica na struct, e cada chamada o avança. Um iterador não precisa
+ter fim, já que ninguém calcula nada antes de ser pedido:
+
+    struct Dobros(u32);
+
+    impl Iterator for Dobros {
+        type Item = u32;
+
+        fn next(&mut self) -> Option<u32> {
+            self.0 *= 2;
+            Some(self.0)
+        }
+    }
+
+    Dobros(1).take(4).collect::<Vec<_>>()   // [2, 4, 8, 16]
+    Dobros(5).nth(2)                        // Some(40)
+
+O type Item é um tipo associado: cada iterador diz, uma vez, o que entrega.
+O for é só um loop que chama o next até receber None.
+
+Onde se erra: a ordem das linhas. É preciso guardar o valor antes de mudar o
+estado, ou o primeiro item se perde. E, sem um None ou um take, o collect
+nunca termina.

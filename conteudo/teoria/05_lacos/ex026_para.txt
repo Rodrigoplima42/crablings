@@ -1,0 +1,24 @@
+Quem conta é o intervalo
+
+Em C e Java, o for tem começo, condição e passo, e é fácil errar um deles.
+Em Rust, ele só recebe algo que entrega valores, um por um. O intervalo é o
+mais simples, e quem controla a contagem é ele.
+
+    for n in (0..10).step_by(4) {
+        println!("{n}");
+    }
+
+    // 0
+    // 4
+    // 8
+
+A variável do for é criada de novo a cada volta, e só existe dentro dele.
+
+O fim ficar de fora parece estranho, mas ajuda: 0..5 tem 5 números, e um
+intervalo começa onde o outro acaba, como 0..5 e 5..10, sem repetir ninguém.
+
+Se o número da volta não interessa, use _ no lugar do nome, como em for _ in
+0..3.
+
+Onde se erra: ficar um a mais ou um a menos. Na dúvida, pense no último
+valor que você quer ver. Se é o próprio fim, precisa do ..=.

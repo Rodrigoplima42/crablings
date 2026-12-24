@@ -1,0 +1,22 @@
+Consumir até o fim
+
+Os métodos de iterador são de dois tipos. Uns, como map e filter, devolvem
+outro iterador e não fazem nada ainda. Outros percorrem tudo e entregam uma
+resposta. O sum é um destes.
+
+O tipo é pedido porque a soma de i32 poderia ser guardada em mais de um
+tipo, e o Rust não escolhe por você. "Type annotations needed" quer dizer
+isso: há mais de uma resposta possível.
+
+    let v = [4, 9, 2];
+    v.iter().max()                 // Some(9)
+    v.iter().any(|&n| n > 5)       // true
+    v.iter().all(|&n| n > 5)       // false
+    v.iter().product::<i32>()      // 72
+    v.iter().fold(100, |a, n| a - n)   // 85
+
+O fold é o acumulador geral: recebe o valor inicial e a conta de cada passo.
+Todos os outros poderiam ser escritos com ele.
+
+Onde se erra: o max devolve um Option, porque a lista pode estar vazia. Já a
+soma do vazio é 0, e a multiplicação, 1.

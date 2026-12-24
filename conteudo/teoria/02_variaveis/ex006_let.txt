@@ -1,0 +1,20 @@
+O tipo que você não escreveu
+
+O let cria um nome e guarda um valor nele. Parece que não há tipo, mas há: o
+compilador o descobre pelo valor e pelo uso, e ele não muda mais.
+
+    let mes = 12;
+    let dia = "sexta";
+    let ano: i32 = "2026";   // não compila
+
+Isso se chama inferência. Você escreve pouco, como em Python, e o compilador
+confere tudo, como em Java.
+
+Sem o let, o Rust entende que você está usando um nome que já existe.
+"Cannot find value in this scope" é ele dizendo que procurou e não achou.
+
+O costume é escrever os nomes em minúsculas, com _ entre as palavras:
+preco_total.
+
+Onde se erra: uma variável que nunca é usada gera um aviso, que não impede
+de rodar. Um _ na frente do nome, como em _teste, diz que é de propósito.

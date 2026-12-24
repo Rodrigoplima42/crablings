@@ -1,0 +1,27 @@
+As mesmas regras, mais tarde
+
+O compilador só aceita o que consegue provar. Às vezes você sabe que um uso
+é correto, mas não há como mostrar isso a ele. O RefCell adia a conferência:
+a regra de vários olhando ou um mudando é verificada quando o programa roda.
+
+O preço é que o erro também fica para depois. Em vez de não compilar, o
+programa cai.
+
+    use std::cell::RefCell;
+
+    let nota = RefCell::new(5);
+    *nota.borrow_mut() += 1;
+    let lendo = nota.borrow();
+    nota.try_borrow_mut().is_err()   // true
+    *lendo                           // 6
+
+O try_borrow_mut pergunta em vez de cair, e aqui mostra que o empréstimo de
+lendo ainda está em uso.
+
+O par Rc<RefCell<T>> é comum: vários donos, e todos podem mudar, um de cada
+vez.
+
+Onde se erra: dar nome ao empréstimo. Sem nome, ele acaba no fim da linha.
+Com nome, dura até o fim do bloco, mesmo que não seja mais usado, ao
+contrário das referências comuns. E use RefCell só quando o jeito normal não
+servir.

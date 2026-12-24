@@ -1,0 +1,25 @@
+Sair do laço ou só da volta
+
+O break abandona o laço, e o programa segue pela linha depois dele. O
+continue abandona só a volta atual. Nos dois casos, o que faltava do bloco
+não roda.
+
+O break é típico das buscas. Achou, não precisa continuar:
+
+    let mut achado = 0;
+    for n in 10..20 {
+        if n % 7 == 0 {
+            achado = n;
+            break;
+        }
+    }
+    achado   // 14
+
+O continue serve para descartar logo o que não interessa, sem colocar o
+resto do bloco dentro de um if.
+
+Os dois só fazem sentido dentro de um laço. Fora, o programa não compila.
+
+Onde se erra: em um while, o continue pode pular também a linha que faz o
+contador andar, e o laço nunca acaba. No for isso não acontece, porque quem
+anda é o intervalo.

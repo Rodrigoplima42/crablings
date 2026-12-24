@@ -1,0 +1,24 @@
+Pensar em recursão
+
+Uma função recursiva resolve um problema pedindo a si mesma a resposta de um
+problema menor. São sempre duas partes: o caso base, que tem resposta
+direta, e o passo, que se aproxima dele.
+
+    fn algarismos(n: u32) -> u32 {
+        if n < 10 {
+            return 1;
+        }
+        1 + algarismos(n / 10)
+    }
+
+    algarismos(4096)   // 4
+
+Cada chamada fica parada, esperando a seguinte responder. Quando o caso base
+responde, as contas se completam de trás para a frente.
+
+Essas chamadas em espera ocupam uma área de memória chamada pilha, que tem
+limite. Se ela enche, o programa é encerrado com "has overflowed its stack".
+
+Onde se erra: um caso base que o passo nunca alcança. Com tipos u, há mais
+um risco: passar do zero é um erro, e a subtração derruba o programa. Quando
+dá para usar um laço com a mesma clareza, ele gasta menos memória.

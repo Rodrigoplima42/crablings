@@ -4,8 +4,8 @@ use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
 use std::{fs, io};
 
-/// O original, a solução e as dicas ficam em conteudo/ e nunca mudam; o aluno edita a cópia que está
-/// em exercicios/.
+/// O original, a solução, as dicas e a teoria ficam em conteudo/ e nunca mudam; o aluno edita a cópia
+/// que está em exercicios/.
 #[derive(Clone, PartialEq)]
 pub struct Exercicio {
     raiz: PathBuf,
@@ -55,6 +55,11 @@ impl Exercicio {
     pub fn dicas(&self) -> Vec<String> {
         let texto = fs::read_to_string(self.caminho("conteudo/dicas", "txt")).unwrap_or_default();
         texto.trim().split("\n~\n").filter(|dica| !dica.is_empty()).map(String::from).collect()
+    }
+
+    /// O que está por trás do exercício. A primeira linha é o título. Vazio se não houver.
+    pub fn teoria(&self) -> String {
+        fs::read_to_string(self.caminho("conteudo/teoria", "txt")).unwrap_or_default()
     }
 
     /// O que o programa recebe como se fosse digitado.

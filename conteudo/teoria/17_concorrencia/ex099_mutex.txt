@@ -1,0 +1,25 @@
+Dividir entre threads
+
+Somar 1 são três passos: ler, somar e guardar. Se duas threads leem o mesmo
+valor antes de guardar, uma das somas se perde. O Mutex deixa entrar uma por
+vez, e o valor só é alcançado passando por ele.
+
+O lock devolve uma guarda. Enquanto ela existir, a porta está fechada, e,
+quando some, abre sozinha. Não há como esquecer.
+
+    use std::sync::Mutex;
+
+    let caixa = Mutex::new(10);
+    {
+        let mut valor = caixa.lock().unwrap();
+        *valor += 5;
+    }
+    *caixa.lock().unwrap()     // 15
+
+O Rc não pode ser dividido entre threads porque a contagem dele também é um
+"ler, somar, guardar" desprotegido. O Arc faz a mesma conta de um jeito
+seguro, um pouco mais lento, e por isso existem os dois. "Cannot be sent
+between threads safely" é o Rust barrando essa troca ao compilar.
+
+Onde se erra: segurar a guarda por tempo demais. As outras ficam paradas. E
+pedir o lock de novo com a primeira guarda ainda viva trava o programa.

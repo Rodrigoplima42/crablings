@@ -1,0 +1,20 @@
+Bytes e letras
+
+Há duas perguntas diferentes: quanto espaço o texto ocupa e quantas letras
+ele tem. Em inglês as respostas quase sempre coincidem, e por isso tanto
+programa trata as duas como uma só, até aparecer um nome com acento.
+
+O len responde à primeira porque ela é imediata: o tamanho já está guardado.
+A segunda exige percorrer tudo, e o Rust deixa isso visível.
+
+    "ação".len()             // 6
+    "ação".chars().count()   // 4
+    "".is_empty()            // true
+    [1, 2, 3].len()          // 3
+
+Em listas, o len conta itens, sem surpresas.
+
+Onde se erra: usar o len para limitar o que alguém digita, como "no máximo
+20 letras". Quem tem acento no nome perde espaço. E para saber se um texto
+está vazio, prefira is_empty: serve para os dois casos e diz o que você quer
+saber.

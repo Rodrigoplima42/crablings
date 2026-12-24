@@ -1,0 +1,27 @@
+Traduzir o erro
+
+Cada biblioteca tem os próprios tipos de erro. Se a sua função deixa escapar
+o erro de uma delas, quem a usa passa a depender de um detalhe interno. Um
+enum seu diz, com as suas palavras, tudo o que pode dar errado.
+
+O From é um trait de conversão, e o ? o usa sozinho antes de devolver o
+erro. Você já o usou em String::from. Ao escrever um, ganha também o caminho
+inverso, o into:
+
+    struct Metros(f64);
+
+    impl From<f64> for Metros {
+        fn from(valor: f64) -> Self {
+            Metros(valor)
+        }
+    }
+
+    let m: Metros = 2.5.into();
+    m.0                       // 2.5
+    Metros::from(1.0).0       // 1.0
+
+Para um caso isolado, há um jeito mais curto: o map_err troca o erro ali
+mesmo, com uma closure.
+
+Onde se erra: usar String para todo erro. É prático no começo, mas quem
+recebe só pode mostrá-lo. Com um enum, dá para reagir a cada caso.

@@ -1,0 +1,20 @@
+Quando a conta não cabe
+
+Um u8 tem 8 bits, e com eles só se escrevem 256 números. Se uma conta passa
+disso, há três coisas a fazer: dar a volta, travar no limite ou avisar. Em
+muitas linguagens o número dá a volta calado, e o programa segue com um
+valor absurdo.
+
+O Rust avisa. Se dá para perceber ao compilar, ele nem compila. Se não, o
+programa cai com "attempt to add with overflow". Quando você quer outra
+coisa, diz qual:
+
+    250_u8.wrapping_add(10)     // 4
+    250_u8.saturating_add(10)   // 255
+    250_u8.checked_add(10)      // None
+
+Onde se erra: a queda só existe no modo de desenvolvimento. No programa
+final, compilado com otimização, a conta dá a volta, a não ser que você peça
+o contrário. Não conte com a queda: escolha um tipo em que tudo caiba.
+
+Outro clássico é subtrair com um tipo u. 3 - 5 não cabe em nenhum deles.

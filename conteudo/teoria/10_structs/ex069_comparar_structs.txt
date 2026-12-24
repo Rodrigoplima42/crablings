@@ -1,0 +1,25 @@
+Capacidades que se pedem
+
+Em Rust, um tipo novo não sabe fazer nada: nem ser copiado, nem comparado,
+nem mostrado. Cada capacidade é um trait, e o derive escreve o código óbvio
+para ele, campo por campo.
+
+    #[derive(Clone, PartialEq, PartialOrd, Default)]
+    struct Versao {
+        maior: u32,
+        menor: u32,
+    }
+
+    let v = Versao { maior: 1, menor: 9 };
+    v < Versao { maior: 2, menor: 0 }   // true
+    v == v.clone()                      // true
+    Versao::default().maior             // 0
+
+A comparação de maior e menor segue a ordem dos campos.
+
+Por que não vir tudo pronto? Porque nem sempre faz sentido. Copiar uma
+conexão com a internet, por exemplo, seria um erro, e quem criou o tipo pode
+simplesmente não oferecer isso.
+
+Onde se erra: Copy é diferente de Clone. Com ele, o = copia em vez de mover,
+sem chamar nada. Só tipos simples, sem String nem Vec dentro, podem tê-lo.

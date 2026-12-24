@@ -1,0 +1,27 @@
+Uma esteira entre threads
+
+Em vez de várias threads mexendo no mesmo lugar, cada uma manda o que
+produziu. O valor muda de dono ao ser enviado, e quem mandou não pode mais
+usá-lo. Não há como duas mexerem na mesma coisa.
+
+O nome mpsc quer dizer, em inglês, "vários produtores, um consumidor". O
+envio pode ser clonado, e a chegada, não.
+
+O recv espera a próxima mensagem. Quando não resta nenhum envio, ele sabe
+que nada mais virá e responde com um erro, que é o sinal de fim:
+
+    use std::sync::mpsc;
+
+    let (envio, chegada) = mpsc::channel();
+    let tarefa = std::thread::spawn(move || {
+        envio.send("oi").unwrap();
+    });
+    tarefa.join().unwrap();
+    chegada.recv()   // Ok("oi")
+    chegada.recv()   // Err(RecvError)
+
+Aqui o envio foi para dentro da thread e acabou com ela.
+
+Onde se erra: um envio esquecido, vivo em algum canto, faz quem recebe
+esperar para sempre. O programa não cai, só não termina. Ao usar clones,
+lembre que o original também conta.

@@ -1,0 +1,25 @@
+Um erro é um valor
+
+Em Java e Python, um erro interrompe o programa e sobe até alguém o
+capturar. Olhando a chamada, não dá para saber se ela pode falhar. Em Rust,
+a falha faz parte do tipo devolvido, e a assinatura conta tudo.
+
+Só que um valor pode ser ignorado, e a falha passaria em branco. Por isso o
+Result vem marcado com must_use: jogá-lo fora gera um aviso.
+
+    let r = "12".parse::<i32>();
+    match r {
+        Ok(n) => println!("número {n}"),
+        Err(e) => println!("falhou: {e}"),
+    }
+
+    // número 12
+
+O Ok(()) das funções que só fazem algo quer dizer "deu certo, e não há nada
+a dizer".
+
+Se você quer mesmo ignorar, escreva let _ = na frente. Fica registrado que
+foi uma decisão.
+
+Onde se erra: olhar só o caso feliz. Vale a pena perguntar, a cada Result:
+se der errado aqui, quem precisa saber?

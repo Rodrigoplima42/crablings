@@ -3,6 +3,7 @@
 use crate::curso::{Curso, Exercicio};
 use crate::executor::{Erro, Resultado, Situacao};
 use crate::explicador::explicar;
+use crate::realce::colorir;
 use crate::terminal::{amarelo, apagado, ciano, negrito, verde, vermelho};
 use std::path::Path;
 
@@ -119,6 +120,21 @@ pub fn dicas(exercicio: &Exercicio, r: &Resultado, quantas: usize) {
     for (i, dica) in dicas.iter().enumerate().take(quantas) {
         println!("{}", amarelo(negrito(format!("Dica {} de {}", i + 1, dicas.len()))));
         recuado(dica);
+    }
+}
+
+/// O botão de teoria: o que está por trás do exercício, sem entregar a resposta.
+pub fn teoria(exercicio: &Exercicio) {
+    let texto = exercicio.teoria();
+    let mut linhas = texto.lines();
+    let Some(titulo) = linhas.next() else { return };
+    println!("{}", amarelo(negrito(format!("Teoria: {titulo}"))));
+    for linha in linhas {
+        match linha {
+            "" => println!(),
+            codigo if codigo.starts_with("    ") => println!("  {}", colorir(codigo)),
+            _ => println!("  {linha}"),
+        }
     }
 }
 

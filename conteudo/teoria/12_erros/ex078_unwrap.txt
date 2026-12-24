@@ -1,0 +1,22 @@
+Quando cair é aceitável
+
+O Rust separa dois tipos de problema. Um defeito do programa, algo que nunca
+deveria acontecer, derruba tudo com um panic. Uma falha esperada, como um
+texto que não é número, é um valor comum, e você decide o que fazer.
+
+O unwrap transforma o segundo tipo no primeiro. Ele diz: "se isto falhar,
+pode cair".
+
+    let falhou: Result<i32, String> = Err("sem rede".to_string());
+    falhou.clone().unwrap_or_default()   // 0
+    falhou.clone().ok()                  // None
+    falhou.unwrap()                      // panic
+
+O unwrap_or_default usa o valor padrão do tipo, que é 0 para números e ""
+para textos. O ok joga o motivo fora e fica com um Option.
+
+O unwrap é bom em testes, em rascunhos e quando a falha é impossível. Nesse
+caso, prefira o expect, que obriga a escrever por quê.
+
+Onde se erra: usar um valor reserva para esconder uma falha importante. Um
+preço que vira 0 porque o arquivo está errado é pior do que uma queda.

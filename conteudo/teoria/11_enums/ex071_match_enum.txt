@@ -1,0 +1,28 @@
+O compilador como lista de tarefas
+
+Em um programa grande, o mesmo enum aparece em muitos match. Quando alguém
+cria uma opção nova, todos eles deixam de compilar, e cada erro aponta um
+lugar que precisa de uma decisão. É uma lista de tarefas feita sozinha.
+
+    #[derive(Clone, Copy)]
+    enum Plano {
+        Gratis,
+        Basico,
+        Completo,
+    }
+
+    fn preco(plano: Plano) -> u32 {
+        match plano {
+            Plano::Gratis => 0,
+            Plano::Basico => 10,
+            Plano::Completo => 25,
+        }
+    }
+
+    preco(Plano::Basico)     // 10
+    preco(Plano::Gratis)     // 0
+    preco(Plano::Completo)   // 25
+
+Onde se erra: usar um _ para o erro sumir. Ele aceita também as opções que
+ainda serão criadas, e a lista de tarefas deixa de existir. Com enums seus,
+prefira escrever todas, e junte com | as que fazem o mesmo.

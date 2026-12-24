@@ -1,0 +1,26 @@
+Olhar sem tomar posse
+
+Emprestar é deixar alguém usar o valor sem deixar de ser o dono. O & cria
+uma referência, que é o endereço do valor. Quando a função termina, a
+referência some, e o valor continua onde estava.
+
+    fn soma(numeros: &Vec<i32>) -> i32 {
+        let mut total = 0;
+        for n in numeros {
+            total += n;
+        }
+        total
+    }
+
+    let notas = vec![7, 9];
+    soma(&notas)   // 16
+    notas.len()    // 2
+
+O & aparece dos dois lados de propósito. Quem lê a chamada já sabe que notas
+vai continuar disponível.
+
+Podem existir quantos empréstimos para olhar você quiser, ao mesmo tempo.
+
+Onde se erra: um & só de um lado. São tipos diferentes, e o compilador
+recusa. Na dúvida sobre como receber um valor, comece pelo empréstimo: a
+posse só é necessária quando a função vai guardar o que recebeu.

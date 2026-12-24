@@ -1,0 +1,30 @@
+Uma promessa entre tipos
+
+Um trait é um contrato: quem o assina garante que tem aqueles métodos. É
+parecido com as interfaces de Java e C#, com uma diferença: a assinatura
+fica em um bloco separado, e não na criação do tipo. Por isso, dá para
+acrescentar capacidades a tipos que já existiam.
+
+O contrato também pode trazer métodos prontos, que usam os outros:
+
+    trait Saudacao {
+        fn nome(&self) -> String;
+
+        fn ola(&self) -> String {
+            format!("olá, {}", self.nome())
+        }
+    }
+
+    impl Saudacao for i32 {
+        fn nome(&self) -> String {
+            format!("número {self}")
+        }
+    }
+
+    7.ola()   // "olá, número 7"
+
+Quem assina só precisa escrever os que não vieram prontos.
+
+Onde se erra: a assinatura do método precisa ser igual à do trait, inclusive
+no & do self. E, para usar os métodos de um trait de outro módulo, ele
+precisa ser trazido com use.

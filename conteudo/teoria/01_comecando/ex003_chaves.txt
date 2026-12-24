@@ -1,0 +1,23 @@
+Blocos dentro de blocos
+
+As chaves agrupam. A função main tem o seu bloco, e dentro dele podem
+existir outros, cada um com as próprias chaves. O que abre por último fecha
+primeiro, como caixas guardadas uma dentro da outra.
+
+    let total = {
+        let a = 2;
+        let b = 3;
+        a + b
+    };
+    total   // 5
+
+Em Rust, um bloco também pode dar um valor, como aqui. E o que é criado
+dentro dele não existe fora.
+
+O costume é recuar 4 espaços a cada nível. Para o compilador tanto faz, mas
+é o que deixa ver de relance onde cada bloco acaba. O comando rustfmt arruma
+isso sozinho, e muitos editores o usam ao salvar.
+
+Onde se erra: quando falta uma chave, o compilador só percebe no fim do
+arquivo. A linha apontada é a do bloco que ficou aberto, ou a última. Nem
+sempre é ali que falta.

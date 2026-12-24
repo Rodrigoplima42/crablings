@@ -22,6 +22,7 @@ pub fn rodar(curso: &mut Curso, executor: &Executor, inicial: usize) -> Resposta
         conteudo: Vec::new(),
         dicas_visiveis: 0,
         confirmando_recomeco: false,
+        na_teoria: false,
         aviso: String::new(),
     };
     modo.avaliar()?;
@@ -55,6 +56,7 @@ struct Interativo<'a> {
     conteudo: Vec<u8>,
     dicas_visiveis: usize,
     confirmando_recomeco: bool,
+    na_teoria: bool,
     aviso: String,
 }
 
@@ -66,6 +68,7 @@ impl Interativo<'_> {
             _ => return Ok(Seguir::Continuar),
         };
         let confirmou = std::mem::take(&mut self.confirmando_recomeco);
+        let estava_na_teoria = std::mem::take(&mut self.na_teoria);
         self.aviso.clear();
         match letra {
             'd' => {
@@ -74,6 +77,10 @@ impl Interativo<'_> {
                 } else {
                     self.dicas_visiveis += 1;
                 }
+                self.desenhar();
+            }
+            'e' => {
+                self.na_teoria = !estava_na_teoria;
                 self.desenhar();
             }
             'n' if !self.passou() => {
@@ -94,7 +101,8 @@ impl Interativo<'_> {
             }
             't' => self.confirmar_recomeco_de_tudo()?,
             's' | 'q' => return Ok(Seguir::Sair),
-            _ => {}
+            // A tela continua como está.
+            _ => self.na_teoria = estava_na_teoria,
         }
         Ok(Seguir::Continuar)
     }
@@ -123,6 +131,7 @@ impl Interativo<'_> {
     fn avaliar(&mut self) -> Resposta<()> {
         self.aviso.clear();
         self.confirmando_recomeco = false;
+        self.na_teoria = false;
         limpar();
         tela::cabecalho(self.curso, &self.exercicio);
         println!("{}", apagado("Compilando..."));
@@ -139,7 +148,9 @@ impl Interativo<'_> {
     fn desenhar(&self) {
         limpar();
         tela::cabecalho(self.curso, &self.exercicio);
-        if let Some(resultado) = &self.resultado {
+        if self.na_teoria {
+            tela::teoria(&self.exercicio);
+        } else if let Some(resultado) = &self.resultado {
             tela::resultado(resultado);
             if self.passou() {
                 tela::solucao(&self.exercicio);
@@ -154,17 +165,17 @@ impl Interativo<'_> {
         println!("\n{}", self.botoes());
     }
 
+    /// Em duas linhas, para caber em 80 colunas: as do exercício e as do curso.
     fn botoes(&self) -> String {
-        let opcoes = [
+        let do_exercicio = [
             ("d", if self.dicas_visiveis > 0 { "mais dica" } else { "dica" }),
+            ("e", if self.na_teoria { "voltar" } else { "teoria" }),
             if self.passou() { ("n", "próximo") } else { ("p", "pular") },
-            ("l", "lista"),
-            ("r", "recomeçar"),
-            ("t", "resetar tudo"),
-            ("s", "sair"),
         ];
-        let linha = opcoes.map(|(tecla, nome)| format!("{} {nome}", negrito(format!("[{tecla}]")))).join("  ");
-        if self.terminal.tecla_direta { linha } else { linha + &apagado("  (tecla + Enter)") }
+        let do_curso = [("l", "lista"), ("r", "recomeçar"), ("t", "resetar tudo"), ("s", "sair")];
+        let botao = |(tecla, nome)| format!("{} {nome}", negrito(format!("[{tecla}]")));
+        let linhas = do_exercicio.map(botao).join("  ") + "\n" + &do_curso.map(botao).join("  ");
+        if self.terminal.tecla_direta { linhas } else { linhas + &apagado("  (tecla + Enter)") }
     }
 
     fn escolher_no_mapa(&mut self) -> Resposta<()> {

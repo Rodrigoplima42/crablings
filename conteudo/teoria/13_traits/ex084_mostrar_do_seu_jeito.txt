@@ -1,0 +1,27 @@
+Implementar um trait que já existe
+
+O println! não conhece os seus tipos, e nem precisa. Ele só pede que o valor
+assine o contrato Display. Escrever um método chamado fmt não basta: o Rust
+não olha o nome, e sim se a promessa foi feita, no trait certo.
+
+    use std::fmt;
+
+    struct Placar(u32, u32);
+
+    impl fmt::Display for Placar {
+        fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+            write!(f, "{} x {}", self.0, self.1)
+        }
+    }
+
+    println!("{}", Placar(2, 1));     // 2 x 1
+    Placar(0, 3).to_string()          // "0 x 3"
+
+O segundo exemplo vem de brinde: todo tipo com Display ganha o to_string.
+
+O f é para onde o texto vai: pode ser a tela, um String ou um arquivo. Por
+isso se usa write!, e não println!. E ele não tem ponto e vírgula, porque o
+Result dele é a resposta do método.
+
+Onde se erra: esquecer que Display não vem do derive. O Rust não teria como
+adivinhar a aparência que você quer.

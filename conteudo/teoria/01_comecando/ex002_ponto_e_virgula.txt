@@ -1,0 +1,22 @@
+Instruções e expressões
+
+Em Rust, uma expressão é algo que dá um valor, como 2 + 3. Com um ponto e
+vírgula no fim, ela vira uma instrução: é executada, e o valor é descartado.
+
+Por isso, o ponto e vírgula aqui é mais que pontuação. Mais adiante, você
+verá que deixá-lo de fora também tem um significado.
+
+As quebras de linha e os espaços não contam. Uma instrução longa pode ocupar
+várias linhas:
+
+    let soma = 1
+        + 2
+        + 3;
+    soma   // 6
+
+Blocos entre chaves, como o de uma função, não levam ponto e vírgula depois
+da chave que fecha.
+
+Onde se erra: a mensagem aponta a linha certa, mas quem você procura está no
+fim dela. "Expected `;`, found `println`" quer dizer: antes deste println,
+eu esperava um ponto e vírgula.

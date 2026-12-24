@@ -1,0 +1,27 @@
+Contar os donos
+
+Com um dono só, o Rust sabe ao compilar quando o valor pode sumir. Com
+vários, isso depende do que acontecer, e alguém precisa contar. O Rc guarda,
+ao lado do valor, um número: cada clone soma um, e cada dono que some tira
+um. Quando chega a zero, o valor é liberado.
+
+    use std::rc::Rc;
+
+    let foto = Rc::new(vec![1, 2, 3]);
+    let album = Rc::clone(&foto);
+    foto[0]                   // 1
+    Rc::ptr_eq(&foto, &album) // true
+    {
+        let _outro = Rc::clone(&foto);
+        println!("{}", Rc::strong_count(&foto));   // 3
+    }
+    Rc::strong_count(&foto)   // 2
+
+Os dois são a mesma lista, no mesmo lugar da memória. O custo do clone é
+somar 1.
+
+O valor fica só para leitura: com vários donos, ninguém pode mudar sozinho.
+
+Onde se erra: dois Rc que apontam um para o outro nunca chegam a zero, e a
+memória não é devolvida. Para esses casos há o Weak, que aponta sem contar.
+E comece sempre pela pergunta: não basta emprestar?

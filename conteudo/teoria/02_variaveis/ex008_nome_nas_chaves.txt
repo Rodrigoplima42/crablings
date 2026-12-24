@@ -1,0 +1,21 @@
+O que cabe nas chaves
+
+Quando o molde tem {nome}, o compilador procura uma variável com esse nome e
+coloca o valor ali. Se ela não existir, é um erro, como em qualquer outro
+lugar do código.
+
+Só nomes simples cabem dentro das chaves. Para uma conta ou uma chamada, use
+uma lacuna vazia e passe a expressão depois:
+
+    let preco = 4;
+    println!("{preco} reais");           // 4 reais
+    println!("{} reais", preco * 3);     // 12 reais
+    println!("{preco:03}");              // 004
+
+Dá para juntar os dois jeitos no mesmo texto, e o formato, depois dos dois
+pontos, funciona nos dois.
+
+Onde se erra: esquecer as chaves não é erro para o Rust. O texto está
+correto, só não é o que você queria, e o programa roda mostrando a palavra
+em vez do valor. Esses enganos silenciosos só aparecem quando você olha a
+saída.

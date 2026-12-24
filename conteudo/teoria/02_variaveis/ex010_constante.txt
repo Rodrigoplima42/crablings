@@ -1,0 +1,21 @@
+Um valor conhecido antes de rodar
+
+Uma variável sem mut e uma constante parecem iguais, mas são coisas
+diferentes. O let guarda um valor calculado com o programa rodando. A const
+é resolvida pelo compilador, e o valor é colocado direto em cada lugar em
+que o nome aparece.
+
+Por isso ela aceita contas, mas só com o que já é conhecido:
+
+    const MINUTOS_POR_DIA: u32 = 24 * 60;
+    MINUTOS_POR_DIA * 7   // 10080
+
+O tipo é obrigatório porque ela pode ser usada no programa inteiro. Nos
+lugares que todos enxergam, o Rust quer que esteja tudo escrito, como nos
+parâmetros das funções.
+
+A grande vantagem é dar nome aos números. Um 1440 solto no meio de uma conta
+não explica nada, e, se um dia ele mudar, muda em um lugar só.
+
+Onde se erra: usar minúsculas, ou espaços. O costume é tudo em maiúsculas,
+com _ entre as palavras.

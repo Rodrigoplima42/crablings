@@ -1,0 +1,27 @@
+Tudo ou nada
+
+Em Rust, quem muda ou não muda é a variável, e isso vale para tudo o que
+está dentro dela. Se fosse possível marcar um campo só, quem lesse a criação
+do valor não saberia o que esperar.
+
+A mesma struct pode então ser fixa em um lugar e mutável em outro. A decisão
+é de quem usa.
+
+    struct Ponto {
+        x: i32,
+        y: i32,
+    }
+
+    let origem = Ponto { x: 0, y: 5 };
+    let mut outro = Ponto { x: 3, ..origem };
+    outro.x += 1;
+    outro.x     // 4
+    outro.y     // 5
+    origem.x = 9;   // não compila
+
+O ..origem copia os campos que você não escreveu. É prático quando quase
+tudo é igual.
+
+Onde se erra: se um dos campos copiados for um String, ele é movido, e a
+struct de origem fica incompleta. O compilador avisa se você tentar usar
+aquele campo depois.

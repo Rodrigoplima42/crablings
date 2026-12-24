@@ -1,0 +1,20 @@
+Números de tamanhos diferentes
+
+A letra diz o jeito, e o número diz quantos bits ele ocupa. Os i são
+inteiros com sinal, os u são inteiros sem sinal, e os f têm casas decimais.
+Existem i8, i16, i32, i64, u8, u32, f32, f64 e outros.
+
+Se você não diz nada, um número inteiro é i32, e um com ponto é f64. São
+boas escolhas para quase tudo.
+
+    i32::MAX        // 2147483647
+    0.1 + 0.2       // 0.30000000000000004
+    1_000_000 / 2   // 500000
+
+O _ no meio do número só ajuda a ler. E o segundo exemplo não é defeito do
+Rust: em binário, 0.1 não acaba nunca, como 1/3 em decimais, e sobra um erro
+minúsculo.
+
+Onde se erra: em "expected `i32`, found floating-point number", o expected é
+o que o tipo pedia, e o found é o que você entregou. Quase todo erro de tipo
+tem essa forma.

@@ -1,0 +1,31 @@
+O que se mostra e o que se esconde
+
+Um módulo tem duas partes: o que ele oferece e o que é assunto interno. O
+Rust parte do princípio de que tudo é interno. O que é privado pode ser
+mudado à vontade depois, porque ninguém de fora depende dele.
+
+A regra tem um sentido só. Quem está dentro enxerga o que está em volta, com
+super:: para subir um nível. Quem está fora só enxerga o que é pub.
+
+    mod banco {
+        pub struct Cofre {
+            pub dono: String,
+            senha: u32,
+        }
+
+        impl Cofre {
+            pub fn novo(dono: &str) -> Cofre {
+                Cofre { dono: dono.to_string(), senha: 1234 }
+            }
+        }
+    }
+
+    let cofre = banco::Cofre::novo("Ana");
+    cofre.dono    // "Ana"
+    cofre.senha   // não compila
+
+Cada campo de uma struct também precisa do próprio pub. Com um campo
+privado, só o módulo consegue criar o valor, e daí vem a função novo.
+
+Onde se erra: colocar pub em tudo para o erro sumir. Mostre só o que os
+outros precisam usar.

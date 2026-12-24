@@ -1,0 +1,20 @@
+Quantas vezes cabe
+
+A divisão inteira responde a "quantas vezes cabe inteiro?". Ela é útil assim
+mesmo: horas cheias em um total de minutos, páginas de uma lista, caixas de
+uma dúzia.
+
+    135 / 60     // 2
+    -7 / 2       // -3
+    7.0 / 2.0    // 3.5
+    1.0 / 0.0    // inf
+
+O segundo mostra que ela corta em direção ao zero, e não para baixo.
+
+Dividir um inteiro por zero derruba o programa. Se o zero está escrito no
+código, o Rust percebe já ao compilar. Com decimais não há erro, e o
+resultado é infinito.
+
+Onde se erra: converter tarde demais. Se a conta foi feita entre inteiros,
+as casas já se perderam, e transformar o resultado em decimal só dá 3.0. São
+os dois números da conta que precisam ser decimais.

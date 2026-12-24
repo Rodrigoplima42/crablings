@@ -1,0 +1,24 @@
+Só importa quem está
+
+Um conjunto responde rápido à pergunta "este valor já está aqui?", mesmo com
+milhões de itens. O insert aproveita e conta se o valor era novo:
+
+    use std::collections::HashSet;
+
+    let mut cores = HashSet::new();
+    cores.insert("azul")   // true
+    cores.insert("azul")   // false
+
+    let a = HashSet::from([1, 2, 3]);
+    let b = HashSet::from([3, 4]);
+    a.intersection(&b).count()   // 1
+    a.union(&b).count()          // 4
+
+O collect monta quase qualquer coleção, e é o tipo pedido que decide qual.
+Por isso, o mesmo código pode dar uma lista, um conjunto ou um mapa.
+
+A troca não é automática porque muda o conteúdo: os repetidos e a ordem se
+perdem. Uma mudança assim precisa estar escrita.
+
+Onde se erra: esperar que os itens saiam na ordem em que entraram. Como no
+mapa, ela não é garantida. Se precisar deles em ordem, use BTreeSet.

@@ -1,0 +1,25 @@
+Achar pela chave
+
+Em uma lista, você acha pela posição. Em um mapa, pela chave, que pode ser
+um nome ou um código. Ele calcula a partir dela onde o valor está, e por
+isso é rápido mesmo com milhões de itens.
+
+Só alguns nomes, como Vec, String e Option, já vêm prontos para usar. O
+resto da biblioteca precisa ser trazido, para que se saiba de onde cada
+coisa veio. Este é um primo do HashMap, o BTreeMap, que se usa igual:
+
+    use std::collections::BTreeMap;
+
+    let mut idades = BTreeMap::from([("Ana", 20), ("Rui", 35)]);
+    idades.insert("Ana", 21)    // Some(20)
+    idades.get("Ana")           // Some(21)
+    idades.get("Bia")           // None
+    idades.remove("Rui");
+    idades.len()                // 1
+
+O insert troca o valor de uma chave que já existe e devolve o antigo.
+
+Onde se erra: os colchetes derrubam o programa se a chave não existir. Na
+dúvida, use get. E não conte com a ordem ao percorrer um HashMap: ela muda a
+cada vez que o programa roda. O BTreeMap percorre as chaves em ordem, e é um
+pouco mais lento.

@@ -1,0 +1,27 @@
+Só estes valores existem
+
+Um texto aceita qualquer coisa, inclusive "nrote". Um enum só aceita as
+opções da lista, e um nome errado nem compila. Quem lê o tipo já sabe tudo o
+que pode acontecer.
+
+O nome do tipo vem na frente porque dois enums podem ter opções iguais, como
+Cor::Laranja e Fruta::Laranja.
+
+    #[derive(Debug, Clone, Copy, PartialEq)]
+    enum Naipe {
+        Ouros,
+        Copas,
+    }
+
+    let carta = Naipe::Copas;
+    carta                  // Copas
+    carta == Naipe::Ouros  // false
+    carta as i32           // 1
+
+Por baixo, cada opção é um número, a partir do 0. O Copy faz sentido aqui:
+um enum simples é tão pequeno quanto um número.
+
+Se o nome do tipo cansar, use Naipe::*; traz todas as opções para perto. É
+comum dentro de uma função com um match grande.
+
+Onde se erra: sem PartialEq, nem o == funciona. Com match, não é preciso.

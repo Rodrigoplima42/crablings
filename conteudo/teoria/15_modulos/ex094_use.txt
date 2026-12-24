@@ -1,0 +1,30 @@
+Caminhos
+
+Os módulos formam uma árvore, como pastas, e o :: separa os níveis. O nome
+completo sempre funciona, sem use nenhum. O use só cria um atalho, e não
+carrega nem executa nada.
+
+    mod casa {
+        pub mod cozinha {
+            pub fn cafe() -> &'static str { "pronto" }
+        }
+    }
+
+    use casa::cozinha;
+    use casa::cozinha::cafe as fazer_cafe;
+
+    casa::cozinha::cafe()   // "pronto"
+    cozinha::cafe()         // "pronto"
+    fazer_cafe()            // "pronto"
+
+O as dá outro nome, útil quando dois módulos têm algo igual. E as chaves
+trazem vários de uma vez: use std::collections::{HashMap, HashSet}.
+
+O costume é trazer o módulo, e não a função, para que a chamada conte de
+onde ela vem. Já os tipos são trazidos direto.
+
+Em programas maiores, cada módulo fica em um arquivo: mod loja; procura
+loja.rs.
+
+Onde se erra: o use só vale no módulo em que foi escrito. E cada nível do
+caminho precisa ser pub.

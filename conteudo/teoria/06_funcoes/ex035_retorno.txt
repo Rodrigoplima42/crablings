@@ -1,0 +1,23 @@
+A última expressão
+
+O corpo de uma função é um bloco, e um bloco vale a sua última expressão.
+Por isso o return não é necessário no fim: basta deixar o valor ali.
+
+    fn maior(a: i32, b: i32) -> i32 {
+        if a > b { a } else { b }
+    }
+
+    maior(3, 8) + 1   // 9
+
+O if é a última expressão, e o valor dele é o da função. A chamada é trocada
+por esse valor, e pode entrar em uma conta ou em outra chamada.
+
+Sem a seta, a função promete devolver (), ou seja, nada. É o que a mensagem
+"expected `()`, found `i32`" quer dizer: você prometeu nada e entregou um
+número.
+
+Mostrar na tela não é devolver. O que foi impresso não pode ser usado pelo
+resto do programa.
+
+Onde se erra: a seta fica depois dos parênteses e antes da chave. E o tipo é
+obrigatório: aqui o Rust também não adivinha.

@@ -1,0 +1,28 @@
+Casos especiais primeiro
+
+O return entrega o valor e encerra a função no mesmo instante, de qualquer
+ponto. O bom uso dele é tirar os casos especiais do caminho logo no começo.
+O resto da função fica sem else e sem recuo:
+
+    fn acesso(idade: i32) -> &'static str {
+        if idade < 0 {
+            return "idade inválida";
+        }
+        if idade < 18 {
+            return "menor";
+        }
+        "maior"
+    }
+
+    acesso(-1)   // "idade inválida"
+    acesso(40)   // "maior"
+
+O tipo &'static str é o de um texto escrito no próprio código, que existe o
+programa inteiro.
+
+Um if sozinho, sem else, não pode dar valor: o que ele valeria se a condição
+fosse falsa? Por isso, um número solto dentro dele é um erro, e não uma
+resposta.
+
+Onde se erra: usar return também na última linha. Funciona, mas o costume é
+deixar só a expressão.

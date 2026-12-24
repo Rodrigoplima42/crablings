@@ -1,0 +1,23 @@
+Nenhum caso esquecido
+
+O match testa as opções de cima para baixo e roda a primeira que combinar. O
+que o faz especial é a garantia: se algum valor possível ficou de fora, o
+programa não compila. Chama-se ser exaustivo.
+
+A mensagem "non-exhaustive patterns" lista o que faltou. Um i32 tem bilhões
+de valores, e por isso quase sempre é preciso um _ no fim.
+
+Cada opção é um padrão, que pode ser mais que um valor:
+
+    let nota = 8;
+    let conceito = match nota {
+        10 => "perfeito",
+        6..=9 => "aprovado",
+        _ => "recuperação",
+    };
+    conceito   // "aprovado"
+
+O 6..=9 vale para um intervalo. E o match, como o if, dá um valor.
+
+Onde se erra: colocar o _ antes dos outros. Ele aceita tudo, e o que vem
+depois nunca seria escolhido. O Rust só avisa, mas o crablings reprova.

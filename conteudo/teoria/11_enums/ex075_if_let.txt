@@ -1,0 +1,29 @@
+Um padrão no lugar da condição
+
+O if comum pergunta se algo é verdade. O if let pergunta se um valor tem
+certa forma, e, se tiver, dá nome ao que há dentro. O let está ali porque a
+linha cria uma variável, que vale só dentro do bloco.
+
+    let ponto = (0, 7);
+    if let (0, y) = ponto {
+        println!("no eixo, altura {y}");
+    }
+
+    // no eixo, altura 7
+
+Ele aceita um else, para quando não combinar, e funciona com qualquer
+padrão, não só com Option. No Rust mais novo, dá para juntar uma condição
+com &&, como em if let Some(n) = x && n > 0.
+
+Existe também o while let, que repete enquanto combinar. É ótimo para
+esvaziar uma lista:
+
+    let mut pilha = vec![1, 2, 3];
+    let mut soma = 0;
+    while let Some(topo) = pilha.pop() {
+        soma += topo;
+    }
+    soma   // 6
+
+Onde se erra: o padrão fica à esquerda do =, e o valor, à direita. E é um =
+só, porque não é comparação.

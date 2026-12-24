@@ -1,0 +1,23 @@
+Onde uma variável vive
+
+Cada par de chaves cria um escopo. O que nasce dentro dele desaparece na
+chave que fecha. Em um laço, isso acontece a cada volta: a variável é criada
+de novo, e o que havia nela se perde.
+
+Um acumulador precisa atravessar as voltas, e por isso nasce fora, com mut.
+Ele começa com um valor neutro, que não muda o resultado: 0 para somas, 1
+para multiplicações.
+
+    let mut potencia = 1;
+    for _ in 0..10 {
+        potencia *= 2;
+    }
+    potencia   // 1024
+
+Escrever x = x + n, sem o let, muda a variável de fora. Com o let, cria uma
+sombra que dura só até a chave.
+
+Onde se erra: em Rust, esse engano compila. O compilador avisa que a
+variável de dentro não é usada, e que a de fora não precisava de mut. O
+crablings não mostra esses avisos, mas o seu editor mostra: vale a pena
+lê-los.

@@ -1,0 +1,21 @@
+Recados no código
+
+Um programa é lido muito mais vezes do que é escrito. O comentário é um
+recado para quem vai ler, inclusive você, meses depois. Os melhores contam o
+porquê, e não o que o código já diz.
+
+Há outras duas formas. Entre /* e */, o comentário pode ocupar várias linhas
+ou ficar no meio de uma:
+
+    let taxa = 5 /* reais */ + 1;
+    taxa   // 6
+
+Com três barras, ele vira documentação. Fica logo acima de uma função ou de
+um tipo, e aparece no editor quando você passa o mouse no nome. O site com
+toda a documentação do Rust é gerado a partir deles.
+
+Comentar também serve para desligar uma linha por um tempo, enquanto você
+testa.
+
+Onde se erra: duas barras dentro das aspas são só texto.
+"http://exemplo.com" não tem comentário nenhum.

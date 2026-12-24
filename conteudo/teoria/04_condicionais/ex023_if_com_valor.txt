@@ -1,0 +1,22 @@
+Escolher um valor
+
+Quase tudo em Rust é expressão, e o if também. Por isso não existe o
+operador ? : de outras linguagens: o próprio if faz esse papel.
+
+    let hora = 9;
+    let saudacao = if hora < 12 { "bom dia" } else { "boa tarde" };
+    saudacao   // "bom dia"
+
+O valor é a última expressão do bloco, sem ponto e vírgula. Se o bloco tiver
+mais linhas, as outras rodam antes.
+
+Os dois lados precisam dar o mesmo tipo porque a variável terá um tipo só,
+decidido ao compilar, antes de saber qual lado será escolhido. Pelo mesmo
+motivo, o else é obrigatório: sem ele, faltaria um valor quando a condição
+fosse falsa.
+
+A vantagem sobre criar a variável antes e preenchê-la dentro do if é que ela
+não precisa de mut.
+
+Onde se erra: esquecer o ponto e vírgula depois da última chave. Ali termina
+o let inteiro.

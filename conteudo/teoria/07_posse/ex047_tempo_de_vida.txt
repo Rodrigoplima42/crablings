@@ -1,0 +1,24 @@
+O que o nome com apóstrofo diz
+
+Ao compilar uma função, o Rust olha só para a assinatura de quem ela chama,
+e não para dentro. Se a resposta é uma referência, ele precisa saber de qual
+parâmetro ela veio, para impedir que seja usada depois que o dono sumir.
+
+Quando há um só parâmetro com referência, só pode ter vindo dele, e nada
+precisa ser escrito. Com dois, há dúvida, e é você quem esclarece. Repare
+que só entra no acordo quem interessa:
+
+    fn cortar<'a>(texto: &'a str, sinal: &str) -> &'a str {
+        match texto.find(sinal) {
+            Some(posicao) => &texto[..posicao],
+            None => texto,
+        }
+    }
+
+    cortar("ana@site.com", "@")   // "ana"
+
+A resposta sai sempre do texto, e nunca do sinal. Por isso o sinal não leva
+o 'a.
+
+Onde se erra: achar que o nome faz algo durar mais. Ele só descreve. Se o
+dono sumir antes, o erro vai continuar.

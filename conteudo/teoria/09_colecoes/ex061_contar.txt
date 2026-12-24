@@ -1,0 +1,24 @@
+A entrada, ocupada ou vaga
+
+Contar com um mapa parece pedir dois passos: ver se a chave existe, e então
+criar ou somar. O entry junta os dois. Ele acha o lugar da chave uma vez só,
+e entrega uma "entrada", que pode estar ocupada ou vaga.
+
+O or_insert preenche a vaga, se for o caso, e devolve uma permissão para
+escrever ali. O valor pode ser de qualquer tipo, inclusive uma lista:
+
+    use std::collections::HashMap;
+
+    let mut por_letra: HashMap<char, Vec<&str>> = HashMap::new();
+    for nome in ["Ana", "Rui", "Alê"] {
+        let letra = nome.chars().next().unwrap();
+        por_letra.entry(letra).or_insert(Vec::new()).push(nome);
+    }
+    por_letra[&'A']   // ["Ana", "Alê"]
+
+Repare no & dentro dos colchetes: para procurar, o mapa só precisa olhar a
+chave.
+
+Onde se erra: esquecer o asterisco ao somar. O que o or_insert devolve é uma
+referência, e é preciso segui-la para mudar o número. Com métodos, como o
+push, não é necessário.

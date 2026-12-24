@@ -1,0 +1,28 @@
+Dois pontos ou ponto
+
+O ponto precisa de um valor pronto: ele pega algo que existe e o entrega ao
+método. Para criar o primeiro, ainda não há valor nenhum. Só existe o tipo,
+e o :: quer dizer "o que está dentro dele".
+
+O Rust não tem construtores. O new é só um costume, uma função como as
+outras, e por isso um tipo pode ter várias formas de nascer, cada uma com um
+nome claro:
+
+    struct Tempo {
+        segundos: u32,
+    }
+
+    impl Tempo {
+        fn de_minutos(minutos: u32) -> Self {
+            Self { segundos: minutos * 60 }
+        }
+        fn zero() -> Self {
+            Self { segundos: 0 }
+        }
+    }
+
+    Tempo::de_minutos(3).segundos   // 180
+    Tempo::zero().segundos          // 0
+
+Onde se erra: Self e self são coisas diferentes. Com maiúscula, é o tipo.
+Com minúscula, é o valor em que o método foi chamado.

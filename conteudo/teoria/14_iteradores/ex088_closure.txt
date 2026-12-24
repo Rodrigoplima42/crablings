@@ -1,0 +1,24 @@
+O que está em volta
+
+Uma função fn só enxerga o que recebe. Uma closure também captura as
+variáveis de onde foi criada, e pode ser passada adiante levando isso junto.
+É o que a torna útil para ordenar, filtrar e transformar.
+
+Os tipos dos parâmetros quase nunca precisam ser escritos. Ela é usada ali
+perto, e o compilador descobre pelo primeiro uso.
+
+    let mut contagem = 0;
+    let mut contar = || contagem += 1;
+    contar();
+    contar();
+    contagem   // 2
+
+Ela captura do jeito menos exigente que servir: empresta para olhar,
+empresta para mudar ou toma posse. No exemplo, ela muda, e por isso a
+variável que a guarda também precisa ser mut.
+
+Com mais de uma instrução, o corpo vai entre chaves.
+
+Onde se erra: as regras de empréstimo valem para o que foi capturado.
+Enquanto a closure ainda for usada, contagem está emprestada, e não dá para
+mexer nela por fora.

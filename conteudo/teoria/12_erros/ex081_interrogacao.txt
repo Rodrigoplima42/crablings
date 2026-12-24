@@ -1,0 +1,24 @@
+O que o ? escreve por você
+
+Quase toda função que chama outra que pode falhar faz o mesmo: se deu certo,
+continua; se não, devolve o erro. Com match, são quatro linhas para cada
+chamada. O ? é um atalho para exatamente isso.
+
+Ele também funciona com Option, e nesse caso devolve None:
+
+    fn inicial_do_segundo(nome: &str) -> Option<char> {
+        let segundo = nome.split(' ').nth(1)?;
+        segundo.chars().next()
+    }
+
+    inicial_do_segundo("Ana Luz")   // Some('L')
+    inicial_do_segundo("Ana")       // None
+
+Como ele pode sair da função, o que ele devolve precisa combinar com o que a
+função promete. É por isso que a assinatura muda junto, e que a última linha
+precisa ser embrulhada.
+
+A main também pode devolver um Result, e aí o ? vale nela.
+
+Onde se erra: pensar que o ? trata o erro. Ele só o passa para cima. Em
+algum lugar, alguém ainda precisa decidir o que fazer.

@@ -1,4 +1,4 @@
-//! Para quem mexe no conteúdo: confere se todo original falha, toda solução passa e há dicas.
+//! Para quem mexe no conteúdo: confere se todo original falha, toda solução passa e há dicas e teoria.
 
 use crate::curso::Exercicio;
 use crate::executor::{Executor, Resultado, Situacao};
@@ -58,6 +58,9 @@ fn conferir(exercicio: &Exercicio, executor: &Executor) -> Vec<String> {
     }
     if exercicio.dicas().len() < MINIMO_DICAS {
         problemas.push(format!("tem menos de {MINIMO_DICAS} dicas"));
+    }
+    if exercicio.teoria().is_empty() {
+        problemas.push("falta a teoria".to_string());
     }
     problemas
 }

@@ -1,0 +1,23 @@
+No próprio lugar
+
+O sort troca os itens de posição dentro da própria lista. Como ele não cria
+outra, não teria o que devolver, e devolve (). É assim que o Rust avisa: o
+efeito está no objeto.
+
+    let mut nomes = vec!["Rui", "ana", "Caio"];
+    nomes.sort();
+    nomes   // ["Caio", "Rui", "ana"]
+    nomes.sort_by_key(|nome| nome.len());
+    nomes   // ["Rui", "ana", "Caio"]
+    nomes.reverse();
+    nomes   // ["Caio", "ana", "Rui"]
+
+As maiúsculas vêm antes de todas as minúsculas, porque o que se compara é o
+código de cada letra. Letras com acento ficam depois do z.
+
+O sort_by_key ordena pelo que a closure devolver. Closures aparecem mais
+adiante. Quem empata fica na ordem em que estava.
+
+Onde se erra: uma lista de decimais não aceita sort. Nos f64 existe um valor
+chamado NaN, "não é um número", que não é maior nem menor que nada. Use
+sort_by com f64::total_cmp.

@@ -1,0 +1,21 @@
+A resposta é um bool
+
+Uma comparação é uma pergunta, e a resposta é um valor como outro qualquer:
+pode ser guardado, passado adiante ou usado em um if.
+
+    let resposta = 5 > 3;
+    resposta             // true
+    "abc" == "abc"       // true
+    "casa" < "carro"     // false
+    'a' != 'b'           // true
+
+Textos são comparados letra por letra, como no dicionário.
+
+O Rust só compara valores do mesmo tipo. 5 == 5.0 não compila, e 5 == "5"
+também não. Em outras linguagens isso daria um resultado qualquer, e seria
+um defeito escondido.
+
+Onde se erra: a ordem dos sinais. O >= tem o = no fim. O => existe, mas é a
+seta do match, e não uma comparação. E, com decimais, evite o ==: o erro
+minúsculo do binário pode fazer dois valores que parecem iguais serem
+diferentes.

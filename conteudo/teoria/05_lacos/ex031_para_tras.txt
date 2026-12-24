@@ -1,0 +1,23 @@
+Um adaptador
+
+O intervalo guarda só o começo e o fim, e anda somando 1 até chegar lá. Se o
+começo já passou do fim, não há por onde andar, e ele é vazio. Não é erro:
+um intervalo vazio é um caso normal, como uma lista sem itens.
+
+O rev não gera os números para depois virá-los. Ele devolve um novo
+contador, que tira do outro lado. Essa ideia, de embrulhar um iterador em
+outro, aparece em todo o Rust, e dá para emendar várias:
+
+    for n in (0..=20).rev().step_by(10) {
+        println!("{n}");
+    }
+
+    // 20
+    // 10
+    // 0
+
+Funciona também com listas e com as letras de um texto.
+
+Onde se erra: os parênteses são necessários. Sem eles, em 1..=3.rev(), o
+ponto pertence só ao 3, e o compilador reclama que um número inteiro não tem
+rev.

@@ -1,0 +1,24 @@
+Obrigado a pensar no vazio
+
+O compilador não deixa você usar um "talvez" como se fosse certeza. Para
+chegar ao valor, é preciso dizer o que fazer quando ele não está lá. Isso
+parece trabalhoso, mas é exatamente a verificação que costuma ser esquecida
+nas outras linguagens.
+
+O match é a forma mais completa. Para casos comuns, há atalhos:
+
+    let a = Some(4);
+    let b: Option<i32> = None;
+    a.map(|n| n * 2)      // Some(8)
+    b.map(|n| n * 2)      // None
+    b.unwrap_or(1)        // 1
+    a.or(Some(9))         // Some(4)
+
+O map mexe no que está dentro sem abrir: se estiver vazio, continua vazio. O
+unwrap_or abre, com um valor reserva.
+
+Os dois lados do match precisam dar o mesmo tipo, como no if.
+
+Onde se erra: responder com um valor inventado quando não há nada, só para
+seguir em frente. Se quem chamou precisa saber que faltou, devolva um Option
+também.

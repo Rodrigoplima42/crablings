@@ -1,0 +1,22 @@
+A assinatura é um contrato
+
+Dentro de uma função, o Rust descobre os tipos sozinho. Na primeira linha
+dela, não. É uma escolha: aquela linha é um contrato entre quem escreve a
+função e quem a usa, e os dois lados são conferidos contra ela.
+
+    fn media(a: f64, b: f64) -> f64 {
+        (a + b) / 2.0
+    }
+
+    media(7.0, 8.0)   // 7.5
+    media(7, 8)       // não compila
+
+Se os tipos fossem adivinhados, uma mudança dentro da função poderia quebrar
+o programa em um lugar distante, com uma mensagem confusa. Com o contrato
+escrito, o erro aparece onde está o engano.
+
+Cada parâmetro precisa do próprio tipo, mesmo quando são iguais: a: f64, b:
+f64.
+
+Onde se erra: a ordem. É nome: tipo, ao contrário de C e Java. O mesmo
+formato vale no let e nas structs.

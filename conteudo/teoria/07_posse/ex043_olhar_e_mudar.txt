@@ -1,0 +1,21 @@
+Leitores ou um escritor
+
+A regra inteira cabe em uma frase: ou vários olhando, ou um só mudando,
+nunca os dois ao mesmo tempo.
+
+O motivo é concreto. Quando uma lista cresce, ela pode precisar de mais
+espaço e mudar de lugar na memória. Quem guardava o endereço antigo passaria
+a ler lixo. Em C, isso compila e falha de vez em quando.
+
+    let mut numeros = vec![1, 2, 3];
+    let primeiro = &numeros[0];
+    numeros.push(4);              // não compila
+    println!("{primeiro}");       // 1
+
+O empréstimo não dura até o fim do bloco, e sim até o último uso. Sem a
+última linha, o push seria aceito, porque ninguém mais estaria olhando.
+
+Onde se erra: procurar o problema na linha apontada. Ela costuma estar
+certa. O conflito é com um uso que vem depois. O compilador mostra os três
+pontos: onde começou o empréstimo, onde veio a mudança e onde ele ainda é
+usado.

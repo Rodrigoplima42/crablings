@@ -1,0 +1,24 @@
+Um molde de função
+
+Uma função genérica é um molde. Para cada tipo com que você a chama, o
+compilador faz uma versão, e o programa final é tão rápido quanto se você
+tivesse escrito cada uma à mão.
+
+Dentro dela, não se sabe nada sobre T. O que você declara depois dos dois
+pontos é o que passa a poder usar, e é também o que será exigido de quem
+chama:
+
+    fn repetidos<T: PartialEq>(itens: &[T], alvo: &T) -> usize {
+        itens.iter().filter(|item| *item == alvo).count()
+    }
+
+    repetidos(&[1, 2, 1], &1)      // 2
+    repetidos(&['a', 'b'], &'z')   // 0
+
+Para mais de uma exigência, use +, como em T: Clone + PartialEq. Se a lista
+crescer, ela pode ir para depois da assinatura, com where.
+
+Tipos também podem ser genéricos: Vec<T>, Option<T> e HashMap<K, V> são.
+
+Onde se erra: esperar que o compilador descubra as exigências olhando o
+corpo. Como nos parâmetros, o contrato precisa estar escrito.

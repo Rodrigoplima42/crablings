@@ -1,0 +1,23 @@
+Um laço que responde
+
+O loop é um while que nunca para por conta própria. Quem decide a saída é um
+break, que pode ficar em qualquer ponto do bloco, e não só no começo.
+
+Por que não usar while true? Porque, no loop, o compilador tem certeza de
+que só se sai pelo break. Com isso, o laço pode dar um valor, o que while e
+for não podem: neles, haveria o caso de acabar sem passar por break nenhum.
+
+    let mut preco = 100;
+    let promocao = loop {
+        preco -= 15;
+        if preco % 2 == 0 {
+            break preco;
+        }
+    };
+    promocao   // 70
+
+Onde se erra: um break sozinho devolve "nada", e a mensagem fala em (), a
+tupla vazia.
+
+Com laços aninhados, o break sai só do mais próximo. Para sair do de fora,
+dê um nome a ele, com apóstrofo: 'fora: loop { }, e depois break 'fora.

@@ -1,0 +1,29 @@
+O que o ponto faz
+
+Um método é uma função comum com um açúcar: o valor antes do ponto entra
+como primeiro parâmetro. As duas chamadas abaixo são a mesma coisa.
+
+    struct Circulo {
+        raio: f64,
+    }
+
+    impl Circulo {
+        fn diametro(&self) -> f64 {
+            self.raio * 2.0
+        }
+    }
+
+    let c = Circulo { raio: 1.5 };
+    c.diametro()             // 3.0
+    Circulo::diametro(&c)    // 3.0
+
+O ponto também cuida do empréstimo: você não escreve &c.
+
+A struct guarda os dados, e o impl guarda o que se faz com eles. São
+separados de propósito, e um tipo pode ter vários blocos impl.
+
+Em outras linguagens, o objeto aparece dentro do método sem ser anunciado,
+como o this do Java. Em Rust, ele está sempre escrito.
+
+Onde se erra: usar o nome do campo sozinho. É preciso o self. na frente,
+sempre.

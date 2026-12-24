@@ -1,0 +1,23 @@
+Emprestar o balde
+
+Em muitas linguagens, ler uma linha devolve um texto novo. No Rust, você
+entrega um String e a função o preenche. Parece estranho, mas quem lê um
+arquivo enorme pode usar o mesmo espaço do começo ao fim, sem pedir memória
+a cada linha.
+
+Como o read_line acrescenta, usar o mesmo String duas vezes junta as linhas.
+Chame clear antes de reaproveitá-lo.
+
+    let mut linha = String::from("azul\n");
+    linha.trim()   // "azul"
+    linha.len()    // 5
+    linha.clear();
+    linha          // ""
+
+O read_line devolve um Result, porque ler pode falhar, e o Rust não deixa
+você ignorar isso. O expect resolve do jeito mais simples: se falhar, cai
+com a sua mensagem.
+
+Onde se erra: o Enter que ficou no texto não aparece na tela, mas estraga
+tudo: comparações dão falso, e o parse falha. Mostrar com {:?} revela o que
+está escondido.

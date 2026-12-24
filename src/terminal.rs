@@ -112,6 +112,10 @@ pub fn amarelo(texto: impl AsRef<str>) -> String {
     cor(33, texto)
 }
 
+pub fn magenta(texto: impl AsRef<str>) -> String {
+    cor(35, texto)
+}
+
 pub fn ciano(texto: impl AsRef<str>) -> String {
     cor(36, texto)
 }

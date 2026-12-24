@@ -1,0 +1,32 @@
+Juntando as peças
+
+Um programa maior se organiza em etapas. Aqui são duas: transformar o texto
+em um pedido, e aplicar o pedido. Depois da primeira, não há mais texto, só
+tipos que não podem estar errados.
+
+Algumas ideias que ajudam:
+
+- Deixe os tipos guiarem. A assinatura já diz o que entra, o que sai e o que
+  pode falhar. O todo! aceita qualquer tipo, e permite compilar e testar uma
+  parte por vez.
+- Use o ? para o caminho feliz ficar reto, e o map_err quando o erro que
+  veio não é o seu.
+- Confira antes de mudar. Se o pedido não pode ser atendido, saia sem ter
+  mexido em nada.
+
+Um exemplo pequeno, com a mesma forma:
+
+    fn ler_hora(texto: &str) -> Result<(u32, u32), String> {
+        let (h, m) = texto.split_once(':').ok_or("falta o :")?;
+        let h: u32 = h.parse().map_err(|_| format!("hora ruim: {h}"))?;
+        let m: u32 = m.parse().map_err(|_| format!("minuto ruim: {m}"))?;
+        Ok((h, m))
+    }
+
+    ler_hora("7:30")   // Ok((7, 30))
+    ler_hora("730")    // Err("falta o :")
+    ler_hora("x:30")   // Err("hora ruim: x")
+
+Onde se erra: subtrair antes de comparar. Com u32, passar do zero derruba o
+programa. E um item que nunca entrou não está no mapa: isso é um None, e não
+um defeito.

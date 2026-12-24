@@ -1,0 +1,20 @@
+Aspas simples e duplas
+
+Um char guarda exatamente um símbolo. Um texto guarda uma sequência deles,
+que pode ter um só ou até nenhum. Por isso são tipos distintos, com aspas
+distintas, e um não vira o outro sozinho.
+
+O char do Rust aceita qualquer símbolo do mundo, inclusive acentos e emojis,
+e ocupa sempre 4 bytes.
+
+    'ç'.is_alphabetic()       // true
+    '7'.is_numeric()          // true
+    'a' < 'b'                 // true
+    'a'.to_ascii_uppercase()  // 'A'
+    '7'.to_digit(10)          // Some(7)
+
+O último responde com um "talvez", porque nem todo símbolo é um algarismo. O
+10 é a base.
+
+Onde se erra: '10' não é um char, porque são dois símbolos. E '7' não é o
+número 7: é o desenho dele. Fazer contas com ele exige converter antes.

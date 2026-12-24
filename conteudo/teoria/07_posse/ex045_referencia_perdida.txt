@@ -1,0 +1,25 @@
+Referências que não sobram
+
+Quando a função acaba, o que ela criou é jogado fora. Uma referência a isso
+apontaria para um lugar que já não é seu. Em C, esse defeito compila, e às
+vezes até parece funcionar. O Rust recusa.
+
+A saída é entregar o próprio valor. Não há cópia do texto: a posse muda de
+mãos, e quem chamou passa a ser o dono.
+
+    fn numeros_ate(n: i32) -> Vec<i32> {
+        let mut lista = Vec::new();
+        for i in 1..=n {
+            lista.push(i);
+        }
+        lista
+    }
+
+    numeros_ate(3)   // [1, 2, 3]
+
+Uma função pode devolver uma referência, desde que aponte para algo que já
+existia antes dela, como um pedaço do que recebeu emprestado.
+
+Onde se erra: a mensagem fala em "missing lifetime specifier", como se
+faltasse escrever algo no tipo. Escrever não resolve. O problema é devolver
+o endereço de algo que vai sumir.

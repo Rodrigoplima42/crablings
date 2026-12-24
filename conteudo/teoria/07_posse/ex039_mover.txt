@@ -1,0 +1,23 @@
+Quem limpa a memória
+
+Um texto que cresce precisa de memória, e alguém tem que devolvê-la depois.
+Em C, é você, e esquecer ou devolver duas vezes são defeitos graves. Em Java
+e Python, um coletor de lixo passa de vez em quando. O Rust tem outra
+resposta: cada valor tem um dono, e a memória é devolvida quando o dono sai
+de cena.
+
+Se dois donos apontassem para o mesmo texto, ele seria devolvido duas vezes.
+Por isso, passar o valor adiante encerra a posse do primeiro:
+
+    let a = vec![1, 2];
+    let b = a;
+    b.len()   // 2
+    a.len()   // não compila
+
+Isso se chama mover. Nada é copiado além do endereço, e é muito rápido.
+
+Números, bool e char cabem inteiros na própria variável, e não há o que
+devolver. Eles são copiados, e os dois continuam valendo.
+
+Onde se erra: usar clone para calar o erro. Às vezes é o certo, mas primeiro
+pergunte se quem recebe precisa mesmo ser o dono.

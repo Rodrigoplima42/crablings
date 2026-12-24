@@ -1,0 +1,25 @@
+O for é um consumidor
+
+O for pega a coleção e pede os itens um a um. Se você entrega a própria
+lista, ele vira o dono dela, e ela acaba junto com o laço. Se entrega um
+empréstimo, só olha.
+
+São três formas, e a diferença está no que chega em cada volta: o próprio
+item, uma referência para olhar ou uma para mudar.
+
+    let frutas = vec![String::from("uva"), String::from("kiwi")];
+    let mut letras = 0;
+    for fruta in &frutas {
+        letras += fruta.len();
+    }
+    letras         // 7
+    frutas.len()   // 2
+
+Consumir também tem utilidade. Se a lista não será mais usada, entregar os
+itens evita cópias.
+
+Onde se erra: "borrow of moved value" aponta o uso depois do laço, mas a
+causa está no for. Procure sempre, na mensagem, a parte "value moved here".
+
+Com intervalos, como 1..5, isso não aparece, porque ele é criado ali mesmo e
+ninguém o usa depois.

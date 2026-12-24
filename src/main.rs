@@ -4,6 +4,7 @@ mod curso;
 mod executor;
 mod explicador;
 mod interativo;
+mod realce;
 mod tela;
 mod terminal;
 mod validador;
@@ -20,12 +21,13 @@ Uso: ./crablings [comando]
   (sem comando)       modo interativo: reavalia a cada vez que você salva o arquivo
   rodar [n]           avalia um exercício uma vez
   dica [n] [quantas]  mostra a primeira dica, ou as primeiras \"quantas\"
+  teoria [n]          explica a teoria por trás do exercício
   lista               mostra todos os exercícios e o que já foi feito
   recomecar <n>       devolve o exercício ao estado original
   validar [n...]      confere o conteúdo do curso, todo ou só estes (para quem edita os exercícios)
   ajuda               mostra este texto
 
-Sem o número, rodar e dica usam o primeiro exercício pendente.";
+Sem o número, rodar, dica e teoria usam o primeiro exercício pendente.";
 
 type Resposta<T> = Result<T, Box<dyn Error>>;
 
@@ -62,7 +64,7 @@ fn executar(argumentos: &[String]) -> Resposta<bool> {
             let inicial = curso.primeiro_pendente().unwrap_or(curso.exercicios.len() - 1);
             interativo::rodar(&mut curso, &executor, inicial)?;
         }
-        "rodar" | "dica" => {
+        "rodar" | "dica" | "teoria" => {
             let pedido = match resto.first() {
                 Some(numero) => Some(escolher(&curso, numero)?),
                 None => curso.primeiro_pendente(),
@@ -72,6 +74,11 @@ fn executar(argumentos: &[String]) -> Resposta<bool> {
                 return Ok(true);
             };
             let exercicio = curso.exercicios[indice].clone();
+            if comando == "teoria" {
+                tela::cabecalho(&curso, &exercicio);
+                tela::teoria(&exercicio);
+                return Ok(true);
+            }
             let resultado = executor.avaliar(&exercicio, &exercicio.arquivo())?;
             if comando == "dica" {
                 let quantas = match resto.get(1) {

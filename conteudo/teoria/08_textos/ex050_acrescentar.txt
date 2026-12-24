@@ -1,0 +1,25 @@
+Crescer no mesmo lugar
+
+O String guarda três coisas: o endereço do texto, o tamanho e a capacidade,
+que é o espaço reservado. Enquanto há espaço sobrando, acrescentar é só
+escrever no fim. Quando acaba, ele reserva um lugar maior e muda o texto
+para lá.
+
+São dois métodos porque são dois tipos: um char é um símbolo, e um &str é
+uma sequência.
+
+    let mut s = String::new();
+    s.push_str("abc");
+    s.push('d');
+    s += "ef";
+    s         // "abcdef"
+    s.pop()   // Some('f')
+
+O += faz o mesmo que o push_str. O pop tira a última letra e responde com um
+"talvez", porque o texto pode estar vazio.
+
+Os métodos que mudam o texto exigem que a variável seja mut. Outros, como
+to_uppercase, replace e trim, não mudam nada e devolvem o resultado.
+
+Onde se erra: chamar um desses últimos e esperar que o original mude. Guarde
+o que ele devolve.

@@ -1,0 +1,26 @@
+O if só aceita um bool
+
+A condição precisa ser true ou false. Um número diferente de zero ou um
+texto cheio não servem, como serviriam em C ou Python. A pergunta tem que
+estar escrita.
+
+    let estoque = 4;
+    if estoque {            // não compila
+    }
+
+    if estoque > 0 {
+        println!("temos");
+    }
+
+    // temos
+
+O = guarda, e o == pergunta. Em Rust, guardar não dá valor nenhum, e é por
+isso que a mensagem fala em "expected `bool`, found `()`": esperava uma
+resposta e recebeu nada. Em C, a mesma troca compila e cria um defeito
+difícil de achar.
+
+As chaves são obrigatórias, mesmo com uma linha só. É o que evita outro
+engano famoso, o da segunda linha que parece estar dentro do if e não está.
+
+Onde se erra: com um bool, não compare. Escreva if ligado, e não if ligado
+== true.

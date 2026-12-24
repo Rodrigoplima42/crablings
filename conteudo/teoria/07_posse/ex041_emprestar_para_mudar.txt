@@ -1,0 +1,24 @@
+Duas permissões
+
+São dois tipos de empréstimo. O & é de leitura, e o &mut é de escrita. A
+diferença faz parte do tipo, e por isso quem lê a assinatura já sabe se a
+função pode alterar o que recebeu.
+
+    fn zerar(notas: &mut Vec<i32>) {
+        notas.clear();
+    }
+
+    let mut notas = vec![7, 9];
+    zerar(&mut notas);
+    notas.len()   // 0
+
+São três lugares que precisam concordar: a variável foi criada com mut, a
+chamada empresta com &mut, e o parâmetro pede &mut. Se um deles falta, não
+compila.
+
+Parece repetitivo, mas cada um responde a uma pergunta: este valor pode
+mudar? Estou deixando esta função mudá-lo? Ela pretende mudar?
+
+Onde se erra: "cannot borrow as mutable, as it is behind a `&` reference"
+quer dizer que você tentou escrever com uma permissão só de leitura. O
+conserto é no tipo do parâmetro.
