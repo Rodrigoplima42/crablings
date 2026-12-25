@@ -14,7 +14,7 @@ const LIMITE_SAIDA: usize = 50_000; // bytes
 
 /// Memória em KB e tempo de processador em segundos. O segundo só serve para o caso de o crablings ser
 /// morto e deixar para trás um exercício que não termina.
-const COM_LIMITES: &str = "ulimit -c 0 -v 1500000 -t 20; exec \"$0\"";
+const COM_LIMITES: &str = "ulimit -c 0; ulimit -v 1500000; ulimit -t 20; exec \"$0\"";
 
 /// Avisos que aqui reprovam, porque quase sempre são um engano. Os outros são ignorados.
 const REPROVAM: [&str; 5] =
