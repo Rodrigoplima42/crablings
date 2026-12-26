@@ -2,7 +2,7 @@
   <img src="logo.svg" alt="crablings" width="520">
 </p>
 
-100 exercícios curtos, em português, para aprender o básico de Rust. Cada um é
+102 exercícios curtos, em português, para aprender o básico de Rust. Cada um é
 um programa quebrado ou incompleto: você conserta, salva e vê o resultado na
 hora. É irmão do javalings, do cpplings, do sharplings, do gopherlings e do
 snakelings.
@@ -72,18 +72,19 @@ função que chama a si mesma sem parar. Os outros avisos não aparecem.
 | 21 a 25 | `if` e `match` |
 | 26 a 31 | Laços |
 | 32 a 38 | Funções |
-| 39 a 47 | Posse e empréstimo |
-| 48 a 54 | Textos e leitura do teclado |
-| 55 a 62 | Listas, mapas e conjuntos |
-| 63 a 69 | Structs e métodos |
-| 70 a 77 | Enums e `Option` |
-| 78 a 82 | Erros e `Result` |
-| 83 a 87 | Traits e tipos genéricos |
-| 88 a 92 | Closures e iteradores |
-| 93 a 94 | Módulos |
-| 95 a 96 | `Rc` e `RefCell` |
-| 97 a 99 | Threads, canais e `Mutex` |
-| 100 | Desafio final |
+| 39 a 40 | Memória: pilha e heap |
+| 41 a 49 | Posse e empréstimo |
+| 50 a 56 | Textos e leitura do teclado |
+| 57 a 64 | Listas, mapas e conjuntos |
+| 65 a 71 | Structs e métodos |
+| 72 a 79 | Enums e `Option` |
+| 80 a 84 | Erros e `Result` |
+| 85 a 89 | Traits e tipos genéricos |
+| 90 a 94 | Closures e iteradores |
+| 95 a 96 | Módulos |
+| 97 a 98 | `Rc` e `RefCell` |
+| 99 a 101 | Threads, canais e `Mutex` |
+| 102 | Desafio final |
 
 ## Como mexer no conteúdo
 

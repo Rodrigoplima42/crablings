@@ -164,249 +164,257 @@ name = "ex038_recursao"
 path = "exercicios/06_funcoes/ex038_recursao.rs"
 
 [[bin]]
-name = "ex039_mover"
-path = "exercicios/07_posse/ex039_mover.rs"
+name = "ex039_pilha"
+path = "exercicios/07_posse/ex039_pilha.rs"
 
 [[bin]]
-name = "ex040_emprestar"
-path = "exercicios/07_posse/ex040_emprestar.rs"
+name = "ex040_heap"
+path = "exercicios/07_posse/ex040_heap.rs"
 
 [[bin]]
-name = "ex041_emprestar_para_mudar"
-path = "exercicios/07_posse/ex041_emprestar_para_mudar.rs"
+name = "ex041_mover"
+path = "exercicios/07_posse/ex041_mover.rs"
 
 [[bin]]
-name = "ex042_asterisco"
-path = "exercicios/07_posse/ex042_asterisco.rs"
+name = "ex042_emprestar"
+path = "exercicios/07_posse/ex042_emprestar.rs"
 
 [[bin]]
-name = "ex043_olhar_e_mudar"
-path = "exercicios/07_posse/ex043_olhar_e_mudar.rs"
+name = "ex043_emprestar_para_mudar"
+path = "exercicios/07_posse/ex043_emprestar_para_mudar.rs"
 
 [[bin]]
-name = "ex044_um_de_cada_vez"
-path = "exercicios/07_posse/ex044_um_de_cada_vez.rs"
+name = "ex044_asterisco"
+path = "exercicios/07_posse/ex044_asterisco.rs"
 
 [[bin]]
-name = "ex045_referencia_perdida"
-path = "exercicios/07_posse/ex045_referencia_perdida.rs"
+name = "ex045_olhar_e_mudar"
+path = "exercicios/07_posse/ex045_olhar_e_mudar.rs"
 
 [[bin]]
-name = "ex046_laco_sem_perder"
-path = "exercicios/07_posse/ex046_laco_sem_perder.rs"
+name = "ex046_um_de_cada_vez"
+path = "exercicios/07_posse/ex046_um_de_cada_vez.rs"
 
 [[bin]]
-name = "ex047_tempo_de_vida"
-path = "exercicios/07_posse/ex047_tempo_de_vida.rs"
+name = "ex047_referencia_perdida"
+path = "exercicios/07_posse/ex047_referencia_perdida.rs"
 
 [[bin]]
-name = "ex048_dois_tipos"
-path = "exercicios/08_textos/ex048_dois_tipos.rs"
+name = "ex048_laco_sem_perder"
+path = "exercicios/07_posse/ex048_laco_sem_perder.rs"
 
 [[bin]]
-name = "ex049_juntar"
-path = "exercicios/08_textos/ex049_juntar.rs"
+name = "ex049_tempo_de_vida"
+path = "exercicios/07_posse/ex049_tempo_de_vida.rs"
 
 [[bin]]
-name = "ex050_acrescentar"
-path = "exercicios/08_textos/ex050_acrescentar.rs"
+name = "ex050_dois_tipos"
+path = "exercicios/08_textos/ex050_dois_tipos.rs"
 
 [[bin]]
-name = "ex051_letras"
-path = "exercicios/08_textos/ex051_letras.rs"
+name = "ex051_juntar"
+path = "exercicios/08_textos/ex051_juntar.rs"
 
 [[bin]]
-name = "ex052_tamanho"
-path = "exercicios/08_textos/ex052_tamanho.rs"
+name = "ex052_acrescentar"
+path = "exercicios/08_textos/ex052_acrescentar.rs"
 
 [[bin]]
-name = "ex053_converter"
-path = "exercicios/08_textos/ex053_converter.rs"
+name = "ex053_letras"
+path = "exercicios/08_textos/ex053_letras.rs"
 
 [[bin]]
-name = "ex054_teclado"
-path = "exercicios/08_textos/ex054_teclado.rs"
+name = "ex054_tamanho"
+path = "exercicios/08_textos/ex054_tamanho.rs"
 
 [[bin]]
-name = "ex055_vetor"
-path = "exercicios/09_colecoes/ex055_vetor.rs"
+name = "ex055_converter"
+path = "exercicios/08_textos/ex055_converter.rs"
 
 [[bin]]
-name = "ex056_posicao"
-path = "exercicios/09_colecoes/ex056_posicao.rs"
+name = "ex056_teclado"
+path = "exercicios/08_textos/ex056_teclado.rs"
 
 [[bin]]
-name = "ex057_mudar_itens"
-path = "exercicios/09_colecoes/ex057_mudar_itens.rs"
+name = "ex057_vetor"
+path = "exercicios/09_colecoes/ex057_vetor.rs"
 
 [[bin]]
-name = "ex058_fatias"
-path = "exercicios/09_colecoes/ex058_fatias.rs"
+name = "ex058_posicao"
+path = "exercicios/09_colecoes/ex058_posicao.rs"
 
 [[bin]]
-name = "ex059_ordenar"
-path = "exercicios/09_colecoes/ex059_ordenar.rs"
+name = "ex059_mudar_itens"
+path = "exercicios/09_colecoes/ex059_mudar_itens.rs"
 
 [[bin]]
-name = "ex060_mapa"
-path = "exercicios/09_colecoes/ex060_mapa.rs"
+name = "ex060_fatias"
+path = "exercicios/09_colecoes/ex060_fatias.rs"
 
 [[bin]]
-name = "ex061_contar"
-path = "exercicios/09_colecoes/ex061_contar.rs"
+name = "ex061_ordenar"
+path = "exercicios/09_colecoes/ex061_ordenar.rs"
 
 [[bin]]
-name = "ex062_conjunto"
-path = "exercicios/09_colecoes/ex062_conjunto.rs"
+name = "ex062_mapa"
+path = "exercicios/09_colecoes/ex062_mapa.rs"
 
 [[bin]]
-name = "ex063_struct"
-path = "exercicios/10_structs/ex063_struct.rs"
+name = "ex063_contar"
+path = "exercicios/09_colecoes/ex063_contar.rs"
 
 [[bin]]
-name = "ex064_campo"
-path = "exercicios/10_structs/ex064_campo.rs"
+name = "ex064_conjunto"
+path = "exercicios/09_colecoes/ex064_conjunto.rs"
 
 [[bin]]
-name = "ex065_metodo"
-path = "exercicios/10_structs/ex065_metodo.rs"
+name = "ex065_struct"
+path = "exercicios/10_structs/ex065_struct.rs"
 
 [[bin]]
-name = "ex066_metodo_que_muda"
-path = "exercicios/10_structs/ex066_metodo_que_muda.rs"
+name = "ex066_campo"
+path = "exercicios/10_structs/ex066_campo.rs"
 
 [[bin]]
-name = "ex067_funcao_do_tipo"
-path = "exercicios/10_structs/ex067_funcao_do_tipo.rs"
+name = "ex067_metodo"
+path = "exercicios/10_structs/ex067_metodo.rs"
 
 [[bin]]
-name = "ex068_mostrar_struct"
-path = "exercicios/10_structs/ex068_mostrar_struct.rs"
+name = "ex068_metodo_que_muda"
+path = "exercicios/10_structs/ex068_metodo_que_muda.rs"
 
 [[bin]]
-name = "ex069_comparar_structs"
-path = "exercicios/10_structs/ex069_comparar_structs.rs"
+name = "ex069_funcao_do_tipo"
+path = "exercicios/10_structs/ex069_funcao_do_tipo.rs"
 
 [[bin]]
-name = "ex070_enum"
-path = "exercicios/11_enums/ex070_enum.rs"
+name = "ex070_mostrar_struct"
+path = "exercicios/10_structs/ex070_mostrar_struct.rs"
 
 [[bin]]
-name = "ex071_match_enum"
-path = "exercicios/11_enums/ex071_match_enum.rs"
+name = "ex071_comparar_structs"
+path = "exercicios/10_structs/ex071_comparar_structs.rs"
 
 [[bin]]
-name = "ex072_com_dados"
-path = "exercicios/11_enums/ex072_com_dados.rs"
+name = "ex072_enum"
+path = "exercicios/11_enums/ex072_enum.rs"
 
 [[bin]]
-name = "ex073_talvez"
-path = "exercicios/11_enums/ex073_talvez.rs"
+name = "ex073_match_enum"
+path = "exercicios/11_enums/ex073_match_enum.rs"
 
 [[bin]]
-name = "ex074_abrir_talvez"
-path = "exercicios/11_enums/ex074_abrir_talvez.rs"
+name = "ex074_com_dados"
+path = "exercicios/11_enums/ex074_com_dados.rs"
 
 [[bin]]
-name = "ex075_if_let"
-path = "exercicios/11_enums/ex075_if_let.rs"
+name = "ex075_talvez"
+path = "exercicios/11_enums/ex075_talvez.rs"
 
 [[bin]]
-name = "ex076_let_else"
-path = "exercicios/11_enums/ex076_let_else.rs"
+name = "ex076_abrir_talvez"
+path = "exercicios/11_enums/ex076_abrir_talvez.rs"
 
 [[bin]]
-name = "ex077_caixa"
-path = "exercicios/11_enums/ex077_caixa.rs"
+name = "ex077_if_let"
+path = "exercicios/11_enums/ex077_if_let.rs"
 
 [[bin]]
-name = "ex078_unwrap"
-path = "exercicios/12_erros/ex078_unwrap.rs"
+name = "ex078_let_else"
+path = "exercicios/11_enums/ex078_let_else.rs"
 
 [[bin]]
-name = "ex079_nao_ignore"
-path = "exercicios/12_erros/ex079_nao_ignore.rs"
+name = "ex079_caixa"
+path = "exercicios/11_enums/ex079_caixa.rs"
 
 [[bin]]
-name = "ex080_ok_ou_erro"
-path = "exercicios/12_erros/ex080_ok_ou_erro.rs"
+name = "ex080_unwrap"
+path = "exercicios/12_erros/ex080_unwrap.rs"
 
 [[bin]]
-name = "ex081_interrogacao"
-path = "exercicios/12_erros/ex081_interrogacao.rs"
+name = "ex081_nao_ignore"
+path = "exercicios/12_erros/ex081_nao_ignore.rs"
 
 [[bin]]
-name = "ex082_erro_seu"
-path = "exercicios/12_erros/ex082_erro_seu.rs"
+name = "ex082_ok_ou_erro"
+path = "exercicios/12_erros/ex082_ok_ou_erro.rs"
 
 [[bin]]
-name = "ex083_trait"
-path = "exercicios/13_traits/ex083_trait.rs"
+name = "ex083_interrogacao"
+path = "exercicios/12_erros/ex083_interrogacao.rs"
 
 [[bin]]
-name = "ex084_mostrar_do_seu_jeito"
-path = "exercicios/13_traits/ex084_mostrar_do_seu_jeito.rs"
+name = "ex084_erro_seu"
+path = "exercicios/12_erros/ex084_erro_seu.rs"
 
 [[bin]]
-name = "ex085_generico"
-path = "exercicios/13_traits/ex085_generico.rs"
+name = "ex085_trait"
+path = "exercicios/13_traits/ex085_trait.rs"
 
 [[bin]]
-name = "ex086_so_quem_pode"
-path = "exercicios/13_traits/ex086_so_quem_pode.rs"
+name = "ex086_mostrar_do_seu_jeito"
+path = "exercicios/13_traits/ex086_mostrar_do_seu_jeito.rs"
 
 [[bin]]
-name = "ex087_tipos_misturados"
-path = "exercicios/13_traits/ex087_tipos_misturados.rs"
+name = "ex087_generico"
+path = "exercicios/13_traits/ex087_generico.rs"
 
 [[bin]]
-name = "ex088_closure"
-path = "exercicios/14_iteradores/ex088_closure.rs"
+name = "ex088_so_quem_pode"
+path = "exercicios/13_traits/ex088_so_quem_pode.rs"
 
 [[bin]]
-name = "ex089_map"
-path = "exercicios/14_iteradores/ex089_map.rs"
+name = "ex089_tipos_misturados"
+path = "exercicios/13_traits/ex089_tipos_misturados.rs"
 
 [[bin]]
-name = "ex090_filter"
-path = "exercicios/14_iteradores/ex090_filter.rs"
+name = "ex090_closure"
+path = "exercicios/14_iteradores/ex090_closure.rs"
 
 [[bin]]
-name = "ex091_soma"
-path = "exercicios/14_iteradores/ex091_soma.rs"
+name = "ex091_map"
+path = "exercicios/14_iteradores/ex091_map.rs"
 
 [[bin]]
-name = "ex092_iterador_seu"
-path = "exercicios/14_iteradores/ex092_iterador_seu.rs"
+name = "ex092_filter"
+path = "exercicios/14_iteradores/ex092_filter.rs"
 
 [[bin]]
-name = "ex093_pub"
-path = "exercicios/15_modulos/ex093_pub.rs"
+name = "ex093_soma"
+path = "exercicios/14_iteradores/ex093_soma.rs"
 
 [[bin]]
-name = "ex094_use"
-path = "exercicios/15_modulos/ex094_use.rs"
+name = "ex094_iterador_seu"
+path = "exercicios/14_iteradores/ex094_iterador_seu.rs"
 
 [[bin]]
-name = "ex095_rc"
-path = "exercicios/16_ponteiros/ex095_rc.rs"
+name = "ex095_pub"
+path = "exercicios/15_modulos/ex095_pub.rs"
 
 [[bin]]
-name = "ex096_refcell"
-path = "exercicios/16_ponteiros/ex096_refcell.rs"
+name = "ex096_use"
+path = "exercicios/15_modulos/ex096_use.rs"
 
 [[bin]]
-name = "ex097_thread"
-path = "exercicios/17_concorrencia/ex097_thread.rs"
+name = "ex097_rc"
+path = "exercicios/16_ponteiros/ex097_rc.rs"
 
 [[bin]]
-name = "ex098_canal"
-path = "exercicios/17_concorrencia/ex098_canal.rs"
+name = "ex098_refcell"
+path = "exercicios/16_ponteiros/ex098_refcell.rs"
 
 [[bin]]
-name = "ex099_mutex"
-path = "exercicios/17_concorrencia/ex099_mutex.rs"
+name = "ex099_thread"
+path = "exercicios/17_concorrencia/ex099_thread.rs"
 
 [[bin]]
-name = "ex100_estoque"
-path = "exercicios/18_desafio/ex100_estoque.rs"
+name = "ex100_canal"
+path = "exercicios/17_concorrencia/ex100_canal.rs"
+
+[[bin]]
+name = "ex101_mutex"
+path = "exercicios/17_concorrencia/ex101_mutex.rs"
+
+[[bin]]
+name = "ex102_estoque"
+path = "exercicios/18_desafio/ex102_estoque.rs"

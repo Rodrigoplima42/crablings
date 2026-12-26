@@ -1,0 +1,7 @@
+A parte da pilha está certa nas duas linhas. O que falta contar?
+~
+O segundo número precisa mudar quando o texto cresce, e pilha nunca muda.
+~
+Pergunte o tamanho ao próprio texto, com o método len.
+~
+Nas duas linhas, troque o último pilha por bicho.len()

@@ -1,0 +1,23 @@
+O que não cabe na pilha
+
+O heap é a outra área. É bem maior, e nele um valor pode ter qualquer
+tamanho, e até mudar. Em troca, alguém tem que pedir o espaço e, depois,
+devolver.
+
+O String usa as duas. Na pilha ficam três números de 8 bytes: o endereço das
+letras, quantos bytes elas ocupam e quantos cabem ali. As listas são iguais:
+
+    size_of::<Vec<i32>>()     // 24
+    let mut nota = String::with_capacity(10);
+    nota.push_str("oi");
+    nota.len()                // 2
+    nota.capacity() >= 10     // true
+
+Se o texto passa do que cabe, o String pede um espaço maior, e as letras
+podem mudar de lugar. Na pilha, só os números mudam.
+
+A pilha se limpa sozinha. E o heap, quem devolve? A resposta é a ideia
+central do Rust, e vem no próximo exercício.
+
+Onde se erra: achar que um número está sempre na pilha. Em uma lista, ele
+fica no heap, junto com os outros itens. O que decide é quem o guarda.

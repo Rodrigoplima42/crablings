@@ -1,0 +1,24 @@
+Uma pilha de pratos
+
+A pilha funciona como uma de pratos. Cada função chamada põe as suas
+variáveis em cima e, quando termina, tira tudo o que pôs. Ninguém precisa
+mandar limpar, e é muito rápido.
+
+Em troca, a área é pequena, e cada valor precisa ter um tamanho conhecido:
+
+    size_of::<u8>()           // 1
+    size_of::<bool>()         // 1
+    size_of::<char>()         // 4
+    size_of::<f64>()          // 8
+    size_of::<(f64, f64)>()   // 16
+
+O número no nome de um tipo está em bits, e 8 bits são 1 byte. Por isso o
+f64 ocupa 8.
+
+É essa a área que enche quando uma recursão não termina: cada chamada põe
+mais um prato, e nenhum sai.
+
+Onde se erra: somar as partes e esperar a conta exata. O Rust pode deixar um
+espaço vazio entre elas, porque o processador prefere certos endereços:
+
+    size_of::<(u8, i32)>()    // 8
